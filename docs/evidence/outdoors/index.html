@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShuttleMotion · Xem sân và chuyển động</title>
+<style>
+*{box-sizing:border-box}body{background:#081519;color:#f6f4e9;font:16px/1.55 system-ui;margin:4vw auto;max-width:1360px;padding:0 4vw}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1em}b,small{color:#f1ce8f;letter-spacing:.15em;text-transform:uppercase;font-size:12px}
+h1,h2{font:normal clamp(28px,4vw,52px)/1.2 Georgia,serif;margin:1.1em 0 .45em}h2{font-size:32px}a{color:#ffdfa8}p{color:#a2babc;max-width:70ch}
+nav{display:flex;gap:.45em;flex-wrap:wrap;margin:1.4rem 0 1em}
+button{font:inherit;background:#14282e;color:#fff;border:1px solid #2c434c;border-radius:8px;padding:.55em 1em;cursor:pointer}
+button[aria-pressed=true]{background:#f5ce8a;color:#152128}
+img,video{display:block;width:100%;border-radius:11px;border:1px solid #30444e;background:#0c242a}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:1.3em}figure{margin:0}figcaption{margin:.5em 0 1.2em}
+</style>
+<header><b>ShuttleMotion / Outdoors</b><a href="http://127.0.0.1:5173/">Vào sân trên máy này ↗</a></header>
+<h1>Sân rừng và vịnh biển</h1>
+<p>Ảnh chụp trong Chrome. Chọn cảnh để so sánh, nhấn vào ảnh để xem kích thước gốc.</p>
+<nav aria-label="Chọn ảnh sân"></nav>
+<a id="view" href="grove.jpg"><img id="main" src="grove.jpg" alt="Rừng mùa xuân"></a>
+<h2>Đọc đường cầu</h2>
+<p>Vòng xanh lam đánh dấu vị trí đứng đón. Các chấm vàng đi theo quỹ đạo tới điểm chạm sân nếu bạn không đánh trả. Khi vợt chạm cầu, hướng dự đoán thay đổi.</p>
+<section><figure><a href="forecast-forest.jpg"><img src="forecast-forest.jpg" alt="Quỹ đạo giữa sân rừng"></a><figcaption>Đón cầu giữa rừng</figcaption></figure>
+<figure><a href="forecast.jpg"><img src="forecast.jpg" alt="Quỹ đạo trên vịnh"></a><figcaption>Đón cầu trên mặt biển</figcaption></figure></section>
+<h2 id="footwork">Bộ pháp và bật đổi chân</h2>
+<video controls muted playsinline preload="metadata" src="footwork.webm" poster="1-scissor-load.jpg"></video>
+<p>Nhún tách chân, bước ngang, lùi cuối sân, lên lưới, thu chân và bật đổi chân đập cầu. Ba nhân vật dùng chung chuyển động từ 35 clip bộ pháp và 22 clip đánh cầu. <a href="footwork-fit.json">Mẫu bộ pháp</a> · <a href="motion-fit.json">Mẫu kỹ thuật</a></p>
+<h2>Động tác đánh cầu</h2>
+<video controls muted playsinline preload="metadata" src="athletes.webm" poster="2-lift-contact.jpg"></video>
+<p>Gia Huy đập và tạt, Linh Vy nâng và tạt, Minh An phông và bỏ nhỏ. Clip xem chậm dùng nhân vật 3D gốc với chuyển động phối từ <a href="https://doi.org/10.17632/3sp4xntp34.1">dữ liệu Khandakar và cộng sự, CC BY 4.0</a>.</p>
+<h2 id="assist">Ba pha trợ đánh trên biển</h2>
+<video controls muted playsinline preload="metadata" src="assisted.webm" poster="assisted-smash.jpg"></video>
+<p>Minh An bước trái để tạt, Linh Vy chùng chân nâng cầu, Gia Huy bật đập. Video phát chậm bằng hai phần ba tốc độ thi đấu. <a href="assisted.json">Mốc bấm và điểm chạm</a></p>
+<h2>Di chuyển trên sân</h2>
+<p>Hai đoạn ghi từ khung hình 3D, đầu vào bàn phím. Mở trò chơi để nghe tiếng môi trường và vợt.</p>
+<section>
+<figure><video controls muted playsinline preload="metadata" src="rally-0.webm"></video><figcaption>Rừng mùa xuân</figcaption></figure>
+<figure><video controls muted playsinline preload="metadata" src="rally-4.webm"></video><figcaption>Vịnh biển</figcaption></figure>
+</section>
+<h2>Điểm chạm</h2>
+<p>Ba tình huống mô phỏng được dựng lại cùng mã vật lý và hiển thị của trò chơi.</p>
+<section id="poses"></section>
+<script>
+const main=document.getElementById('main')
+const nav=document.querySelector('nav')
+for(const [file,label] of [['grove','Xuân'],['1','Hè'],['2','Thu'],['3','Đông'],['4','Vịnh biển'],['sunset-0','Chiều trong rừng'],['sunset-4','Chiều trên biển'],['marine','Cá và thuyền'],['step-4','Bước trên nước']]){
+ const button=document.createElement('button')
+ button.textContent=label
+ button.setAttribute('aria-pressed',String(file==='grove'))
+ button.onclick=()=>{
+  nav.querySelector('[aria-pressed=true]').setAttribute('aria-pressed','false')
+  button.setAttribute('aria-pressed','true')
+  main.src=main.parentElement.href=file+'.jpg'
+  main.alt=label
+ }
+ nav.append(button)
+}
+for(const [file,label] of [['serve','Chuẩn bị giao cầu'],['smash-hit','Bật nhảy đập trúng'],['jump-miss','Cầu thấp khi đang nhảy']]){
+ const figure=document.createElement('figure')
+ const anchor=document.createElement('a'),img=new Image(),caption=document.createElement('figcaption')
+ img.src=anchor.href=file+'.jpg'
+ img.alt=caption.textContent=label
+ anchor.append(img);figure.append(anchor,caption)
+ document.querySelector('#poses').append(figure)
+}
+</script>
+</html>

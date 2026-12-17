@@ -1,0 +1,15 @@
+ShuttleMotion • Motion data credits
+
+Khandakar, Suraiya; Jisan, Nashid Nawaz; Rahman, Md. Kazi Musfiqur; Anis, Sadaf M (2026).
+A Video-Based Frame-Level Dataset of Badminton Player Movements for Motion Analysis.
+Mendeley Data, V1. https://doi.org/10.17632/3sp4xntp34.1
+Licensed under Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Changes made for ShuttleMotion include clip selection, cropping, resampling,
+markerless estimation, normalization, regression across multiple demonstrations,
+foot-plant alignment, pooling and retargeting to three fictional characters.
+35 movement and 22 stroke videos contributed to the shared animation library.
+The shipped motion parameters and baked clips contain no source images or audio.
+The dataset authors do not endorse the game.
+

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+public/vision/
+public/models/
+__pycache__/
+
+# Personal prompts, kits & agent files
+prompts/
+.agents/
+AGENTS.md
+MASTER_PROMPT.md
+START_HERE.md
+ShuttleMotion_Master.md
+ShuttleMotion_Kit.zip
+docs/superpowers/

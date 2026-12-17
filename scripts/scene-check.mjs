@@ -1,0 +1,32 @@
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch({channel:'chrome'})
+try{
+ const page=await browser.newPage({viewport:{width:1440,height:864}})
+ const errors=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ page.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(-250))})
+ const snap=name=>page.screenshot({path:'docs/evidence/outdoors/'+name+'.jpg',quality:92})
+ await page.goto('http://127.0.0.1:5173/')
+ await page.waitForTimeout(3400)
+ await snap('grove')
+ await page.selectOption('#world','4')
+ await page.waitForTimeout(1800)
+ await page.click('#sail')
+ await page.click('#fish')
+ await page.waitForTimeout(480)
+ await snap('marine')
+ await page.click('#quick')
+ await page.waitForFunction(()=>document.querySelector('#feedback').textContent==='Đón cầu')
+ await page.waitForTimeout(580)
+ await snap('forecast')
+ await page.waitForTimeout(310)
+ await snap('forecast-near')
+ await page.keyboard.press('Escape')
+ await page.selectOption('#world','0')
+ await page.click('#quick')
+ await page.waitForFunction(()=>document.querySelector('#feedback').textContent==='Đón cầu')
+ await page.waitForTimeout(655)
+ await snap('forecast-forest')
+ assert.deepEqual(errors,[])
+}finally{await browser.close()}

@@ -1,0 +1,752 @@
+[
+  {
+    "assist": true,
+    "offset": 0,
+    "ms": -600,
+    "hits": 24,
+    "valid": 24,
+    "gripError": 5.551115123125783e-17,
+    "faceError": 4.965068306494546e-16,
+    "worst": {
+      "feed": 0,
+      "hand": -1,
+      "side": -1,
+      "shot": "drive"
+    }
+  },
+  {
+    "assist": true,
+    "offset": 0,
+    "ms": -400,
+    "hits": 24,
+    "valid": 24,
+    "gripError": 5.551115123125783e-17,
+    "faceError": 4.965068306494546e-16,
+    "worst": {
+      "feed": 0,
+      "hand": -1,
+      "side": -1,
+      "shot": "drive"
+    }
+  },
+  {
+    "assist": true,
+    "offset": 0,
+    "ms": -200,
+    "hits": 24,
+    "valid": 24,
+    "gripError": 5.551115123125783e-17,
+    "faceError": 4.965068306494546e-16,
+    "worst": {
+      "feed": 0,
+      "hand": -1,
+      "side": -1,
+      "shot": "drive"
+    }
+  },
+  {
+    "assist": true,
+    "offset": 0,
+    "ms": -100,
+    "hits": 24,
+    "valid": 24,
+    "gripError": 5.551115123125783e-17,
+    "faceError": 4.965068306494546e-16,
+    "worst": {
+      "feed": 0,
+      "hand": -1,
+      "side": -1,
+      "shot": "drive"
+    }
+  },
+  {
+    "assist": true,
+    "offset": 0,
+    "ms": 0,
+    "hits": 24,
+    "valid": 24,
+    "gripError": 5.551115123125783e-17,
+    "faceError": 4.965068306494546e-16,
+    "worst": {
+      "feed": 0,
+      "hand": -1,
+      "side": -1,
+      "shot": "drive"
+    }
+  },
+  {
+    "assist": true,
+    "offset": 0,
+    "ms": 50,
+    "hits": 24,
+    "valid": 24,
+    "gripError": 1.1102230246251565e-16,
+    "faceError": 4.440892098500626e-16,
+    "worst": {
+      "feed": 0,
+      "hand": -1,
+      "side": -1,
+      "shot": "lift"
+    }
+  },
+  {
+    "assist": true,
+    "offset": 0,
+    "ms": 100,
+    "hits": 8,
+    "valid": 8,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": true,
+    "offset": 0.5,
+    "ms": -600,
+    "hits": 24,
+    "valid": 24,
+    "gripError": 1.1102230246251565e-16,
+    "faceError": 4.965068306494546e-16,
+    "worst": {
+      "feed": 1,
+      "hand": -1,
+      "side": 1,
+      "shot": "lift"
+    }
+  },
+  {
+    "assist": true,
+    "offset": 0.5,
+    "ms": -400,
+    "hits": 24,
+    "valid": 24,
+    "gripError": 1.1102230246251565e-16,
+    "faceError": 4.965068306494546e-16,
+    "worst": {
+      "feed": 1,
+      "hand": -1,
+      "side": 1,
+      "shot": "lift"
+    }
+  },
+  {
+    "assist": true,
+    "offset": 0.5,
+    "ms": -200,
+    "hits": 24,
+    "valid": 24,
+    "gripError": 1.1102230246251565e-16,
+    "faceError": 4.965068306494546e-16,
+    "worst": {
+      "feed": 1,
+      "hand": -1,
+      "side": 1,
+      "shot": "lift"
+    }
+  },
+  {
+    "assist": true,
+    "offset": 0.5,
+    "ms": -100,
+    "hits": 24,
+    "valid": 24,
+    "gripError": 1.1102230246251565e-16,
+    "faceError": 4.965068306494546e-16,
+    "worst": {
+      "feed": 1,
+      "hand": -1,
+      "side": 1,
+      "shot": "lift"
+    }
+  },
+  {
+    "assist": true,
+    "offset": 0.5,
+    "ms": 0,
+    "hits": 24,
+    "valid": 24,
+    "gripError": 5.551115123125783e-17,
+    "faceError": 4.996003610813204e-16,
+    "worst": {
+      "feed": 0,
+      "hand": -1,
+      "side": -1,
+      "shot": "drive"
+    }
+  },
+  {
+    "assist": true,
+    "offset": 0.5,
+    "ms": 50,
+    "hits": 20,
+    "valid": 20,
+    "gripError": 5.551115123125783e-17,
+    "faceError": 4.965068306494546e-16,
+    "worst": {
+      "feed": 0,
+      "hand": -1,
+      "side": -1,
+      "shot": "drive"
+    }
+  },
+  {
+    "assist": true,
+    "offset": 0.5,
+    "ms": 100,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": true,
+    "offset": 1,
+    "ms": -600,
+    "hits": 24,
+    "valid": 24,
+    "gripError": 1.1102230246251565e-16,
+    "faceError": 4.965068306494546e-16,
+    "worst": {
+      "feed": 1,
+      "hand": -1,
+      "side": -1,
+      "shot": "lift"
+    }
+  },
+  {
+    "assist": true,
+    "offset": 1,
+    "ms": -400,
+    "hits": 24,
+    "valid": 24,
+    "gripError": 1.1102230246251565e-16,
+    "faceError": 4.965068306494546e-16,
+    "worst": {
+      "feed": 1,
+      "hand": -1,
+      "side": -1,
+      "shot": "lift"
+    }
+  },
+  {
+    "assist": true,
+    "offset": 1,
+    "ms": -200,
+    "hits": 24,
+    "valid": 24,
+    "gripError": 1.1102230246251565e-16,
+    "faceError": 4.965068306494546e-16,
+    "worst": {
+      "feed": 1,
+      "hand": -1,
+      "side": -1,
+      "shot": "lift"
+    }
+  },
+  {
+    "assist": true,
+    "offset": 1,
+    "ms": -100,
+    "hits": 24,
+    "valid": 24,
+    "gripError": 0.00002379093454935033,
+    "faceError": 5.438959822042073e-16,
+    "worst": {
+      "feed": 4,
+      "hand": -1,
+      "side": -1,
+      "shot": "clear"
+    }
+  },
+  {
+    "assist": true,
+    "offset": 1,
+    "ms": 0,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": true,
+    "offset": 1,
+    "ms": 50,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": true,
+    "offset": 1,
+    "ms": 100,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": true,
+    "offset": 1.25,
+    "ms": -600,
+    "hits": 24,
+    "valid": 24,
+    "gripError": 0.004326224752148555,
+    "faceError": 5.438959822042073e-16,
+    "worst": {
+      "feed": 4,
+      "hand": -1,
+      "side": -1,
+      "shot": "clear"
+    }
+  },
+  {
+    "assist": true,
+    "offset": 1.25,
+    "ms": -400,
+    "hits": 24,
+    "valid": 24,
+    "gripError": 0.004326224752148555,
+    "faceError": 5.438959822042073e-16,
+    "worst": {
+      "feed": 4,
+      "hand": -1,
+      "side": -1,
+      "shot": "clear"
+    }
+  },
+  {
+    "assist": true,
+    "offset": 1.25,
+    "ms": -200,
+    "hits": 24,
+    "valid": 24,
+    "gripError": 5.551115123125783e-17,
+    "faceError": 5.438959822042073e-16,
+    "worst": {
+      "feed": 0,
+      "hand": -1,
+      "side": -1,
+      "shot": "drive"
+    }
+  },
+  {
+    "assist": true,
+    "offset": 1.25,
+    "ms": -100,
+    "hits": 8,
+    "valid": 8,
+    "gripError": 5.551115123125783e-17,
+    "faceError": 2.2887833992611187e-16,
+    "worst": {
+      "feed": 1,
+      "hand": -1,
+      "side": -1,
+      "shot": "lift"
+    }
+  },
+  {
+    "assist": true,
+    "offset": 1.25,
+    "ms": 0,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": true,
+    "offset": 1.25,
+    "ms": 50,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": true,
+    "offset": 1.25,
+    "ms": 100,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": true,
+    "offset": 2.05,
+    "ms": -600,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": true,
+    "offset": 2.05,
+    "ms": -400,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": true,
+    "offset": 2.05,
+    "ms": -200,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": true,
+    "offset": 2.05,
+    "ms": -100,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": true,
+    "offset": 2.05,
+    "ms": 0,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": true,
+    "offset": 2.05,
+    "ms": 50,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": true,
+    "offset": 2.05,
+    "ms": 100,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 0,
+    "ms": -600,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 0,
+    "ms": -400,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 0,
+    "ms": -200,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 0,
+    "ms": -100,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 0,
+    "ms": 0,
+    "hits": 8,
+    "valid": 8,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 0,
+    "ms": 50,
+    "hits": 8,
+    "valid": 8,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 0,
+    "ms": 100,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 0.5,
+    "ms": -600,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 0.5,
+    "ms": -400,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 0.5,
+    "ms": -200,
+    "hits": 4,
+    "valid": 4,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 0.5,
+    "ms": -100,
+    "hits": 4,
+    "valid": 4,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 0.5,
+    "ms": 0,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 0.5,
+    "ms": 50,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 0.5,
+    "ms": 100,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 1,
+    "ms": -600,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 1,
+    "ms": -400,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 1,
+    "ms": -200,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 1,
+    "ms": -100,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 1,
+    "ms": 0,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 1,
+    "ms": 50,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 1,
+    "ms": 100,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 1.25,
+    "ms": -600,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 1.25,
+    "ms": -400,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 1.25,
+    "ms": -200,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 1.25,
+    "ms": -100,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 1.25,
+    "ms": 0,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 1.25,
+    "ms": 50,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 1.25,
+    "ms": 100,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 2.05,
+    "ms": -600,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 2.05,
+    "ms": -400,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 2.05,
+    "ms": -200,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 2.05,
+    "ms": -100,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 2.05,
+    "ms": 0,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 2.05,
+    "ms": 50,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  },
+  {
+    "assist": false,
+    "offset": 2.05,
+    "ms": 100,
+    "hits": 0,
+    "valid": 0,
+    "gripError": 0,
+    "faceError": 0
+  }
+]
