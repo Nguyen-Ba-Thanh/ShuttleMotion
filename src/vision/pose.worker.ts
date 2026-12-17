@@ -15,7 +15,7 @@ self.onmessage=async ({data})=>{
   const bitmap:ImageBitmap=data.bitmap
   try{
     const result=landmarker?.detectForVideo(bitmap,data.captureMs)
-    self.postMessage({seq:data.seq,captureMs:data.captureMs,width:bitmap.width,height:bitmap.height,landmarks:result?.landmarks[0]??[]})
+    self.postMessage({seq:data.seq,captureMs:data.captureMs,width:bitmap.width,height:bitmap.height,landmarks:result?.landmarks[0]??[],worldLandmarks:result?.worldLandmarks[0]??[]})
   }catch(error){self.postMessage({error:String(error)})}
   finally{bitmap.close()}
 }
