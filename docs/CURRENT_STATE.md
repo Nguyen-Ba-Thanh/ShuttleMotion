@@ -20,3 +20,4 @@ S2 | 44 tests passed. Assisted plant and return, 660 ms ground and 240 ms air lo
 S3 | Three 16-clip GLBs baked. Reviewed 720p Chrome footwork and stroke poses plus high-hit and low-miss fixtures. Initial browser sweep identified 18.8 cm of off-center contact for late inputs.
 
 S4 | HUD predicts contact without triggering it. 1,680 command trials. Scheduled face error below 1e-6 m. 47 unit, 8 Edge and 8 Chrome passed. Clean install/setup/build reproduced index. See docs/evidence/outdoors/index.html#assist for three scored returns.
+Active H1–H4 | Codex, src/vision, src/motion/live.ts, src/render, src/main.ts, src/sim/drill.ts, e2e. Live mirror, hybrid pose, easier interception and smash, verification.
