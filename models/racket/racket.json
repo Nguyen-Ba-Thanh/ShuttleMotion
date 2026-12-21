@@ -11,7 +11,7 @@
     "rimA",
     "rimB"
   ],
-  "confidence": 0.5,
+  "confidence": 0.15,
   "iou": 0.45,
-  "sha256": "b2b5de5090780ede88e7232b5d2f8dcd277ce2bad46fe68b4f2abdf4267a7ac6"
+  "sha256": "7ff14055525ed36fe757c984317f13a3d45d6f08f6f4fef5030f1563c7d2a1a4"
 }

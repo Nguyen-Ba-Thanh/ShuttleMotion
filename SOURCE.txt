@@ -1,0 +1,18 @@
+# ShuttleMotion P8 • open edition
+
+This notice applies to the open edition distributed with this archive.
+Copyright © 2026 ShuttleMotion contributors. The program and adapted model in this edition are free software under GNU AGPL version 3. You may copy, modify and redistribute under that license. There is no warranty. See LICENSE in this archive and AGPL-3.0.txt on the site. Modified on 21 December 2026 for five-point racket inference, controls and gameplay. Third-party materials retain their respective notices.
+
+## Run and reproduce
+
+Use Node 26, npm, Python 3.11 and Windows PowerShell. From the extracted directory run `npm ci`, `npm test` and `npm run dev`. To reproduce this web build run `npm run package:pages`. Serve artifacts/pages-open on localhost or HTTPS. All runtime assets and the exported model are under public. The optional private hosting and Windows targets are outside this edition. Local camera access is opt-in. The Pages edition keeps the camera and usage history on the user's device.
+
+## Model and modifications
+
+The upstream [Ultralytics 8.3.228 source](https://github.com/ultralytics/ultralytics/tree/v8.3.228) and [YOLO11n Pose](https://huggingface.co/Ultralytics/YOLO11/blob/8b8ac7d1fae7468f85dbf89670dd66f41f485aab/yolo11n-pose.pt) are supplied under AGPL-3.0 by Ultralytics. This project fine-tuned the network for one racket class with five landmarks, edited the data pipeline and exported a 160 × 160 ONNX graph. The trained editable parameters are in training/pose.npz and architecture in training/pose.json. In a Python environment with PyTorch, NumPy, opencv-python and scripts/racket/requirements.txt installed, run `python scripts/racket/source_weights.py` to reload and compare with the deployed network. Use restore() to obtain the trainable PyTorch module. No raw checkpoints or training images are required to run or modify it.
+
+Training scripts in scripts/racket use [RacketVision](https://huggingface.co/datasets/danwan666/RacketVision/tree/94877753da9df6f18bd34e5b56f5efbde7d68edc) by Dong et al., MIT. See public/RacketVision-LICENSE.txt. For independent training, provide the original base model under .racket-work/yolo11n-pose.pt and obtain the dataset under its terms. Run vision_data.py and vision_data.py --audit, pilot.py, pilot.py --limit 20 --epochs 6 --name refine --refine HASH, five.py, duel.py, then export_five.py --duel. HASH is the SHA-256 of your first pilot checkpoint. The release scripts pin hashes of the original intermediate checkpoints. Review your own runs and set their corresponding digests before using the next stage. The exported browser model is supplied as built. No dataset, session records or video clips are included.
+
+## Credits
+
+The browser uses Three.js, EZ-Tree, MediaPipe Pose Landmarker Lite and ONNX Runtime Web. See public for notices. npm dependency versions are locked. The site also includes the PeerJS and adapter dependency notices. Player geometry and kits are original. See Motion-Credits.txt for CC BY 4.0 movement attribution and changes. Environments use Alps Field by Andreas Mischok and Secluded Beach by Greg Zaal from Poly Haven under CC0. Views use generated project artwork. Forest audio is a trimmed and normalized excerpt from Park ambiences by Thimras on OpenGameArt, CC0. Shore audio is On a pebble beach by earthcalling on Wikimedia Commons, public domain.
