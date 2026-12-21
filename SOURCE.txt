@@ -1,6 +1,6 @@
-# ShuttleMotion P8.1 • open edition
+# ShuttleMotion P9 • open edition
 
-P8.1 moves licensing and download links from the singles menu to about.html, accessible from the settings header.
+P9 adds separate camera and keyboard rooms, mode-aware invitations and a control selector at the top of settings.
 
 This notice applies to the open edition distributed with this archive.
 Copyright © 2026 ShuttleMotion contributors. The program and adapted model in this edition are free software under GNU AGPL version 3. You may copy, modify and redistribute under that license. There is no warranty. See LICENSE in this archive and AGPL-3.0.txt on the site. Modified on 21 December 2026 for five-point racket inference, controls and gameplay. Third-party materials retain their respective notices.
