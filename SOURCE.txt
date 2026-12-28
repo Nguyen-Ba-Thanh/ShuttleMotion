@@ -1,9 +1,9 @@
-# ShuttleMotion P9 • open edition
+# ShuttleMotion P10 • open edition
 
-P9 adds separate camera and keyboard rooms, mode-aware invitations and a control selector at the top of settings.
+P10 adds opt-in on-device technique feedback, a local two-up 3D motion viewer, personal animation adjustments, six practice routines, video review and three single-player shot variants. The web build keeps existing online room rules and the five-point racket model. Read [docs/COACH_VI.md](docs/COACH_VI.md) in this archive for usage, assumptions and tests.
 
 This notice applies to the open edition distributed with this archive.
-Copyright © 2026 ShuttleMotion contributors. The program and adapted model in this edition are free software under GNU AGPL version 3. You may copy, modify and redistribute under that license. There is no warranty. See LICENSE in this archive and AGPL-3.0.txt on the site. Modified on 21 December 2026 for five-point racket inference, controls and gameplay. Third-party materials retain their respective notices.
+Copyright © 2026 ShuttleMotion contributors. The program and adapted model in this edition are free software under GNU AGPL version 3. You may copy, modify and redistribute under that license. There is no warranty. See LICENSE in this archive and AGPL-3.0.txt on the site. Modified on 29 December 2026 for the motion coach, training, movement and local review. Third-party materials retain their respective notices.
 
 ## Run and reproduce
 
