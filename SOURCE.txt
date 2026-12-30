@@ -1,11 +1,13 @@
-# ShuttleMotion P11 • open edition
+# ShuttleMotion P11.1 • open edition
+
+P11.1 shortens and speeds up drops and slices. During a keyboard rally you can change the shot until contact. The last valid key replaces the pending stroke.
 
 P11 adds calibrated court geometry, deep lifts and clears, high or low drops and a local motion and trajectory editor. Read [docs/P11_VI.md](docs/P11_VI.md) for the controls, data handling and physical assumptions.
 
 The coach includes opt-in on-device technique feedback, a local two-up 3D motion viewer, personal animation adjustments, six practice routines, video review and three single-player shot variants. The web build keeps existing online room rules and the five-point racket model. Read [docs/COACH_VI.md](docs/COACH_VI.md) in this archive for usage, assumptions and tests.
 
 This notice applies to the open edition distributed with this archive.
-Copyright © 2026 ShuttleMotion contributors. The program and adapted model in this edition are free software under GNU AGPL version 3. You may copy, modify and redistribute under that license. There is no warranty. See LICENSE in this archive and AGPL-3.0.txt on the site. Modified on 29 December 2026 for the motion coach, training, movement, local review, personal shot editor and shuttle physics. Third-party materials retain their respective notices.
+Copyright © 2026 ShuttleMotion contributors. The program and adapted model in this edition are free software under GNU AGPL version 3. You may copy, modify and redistribute under that license. There is no warranty. See LICENSE in this archive and AGPL-3.0.txt on the site. Modified on 30 December 2026 for the motion coach, training, movement, local review, personal shot editor and shuttle physics. Third-party materials retain their respective notices.
 
 ## Run and reproduce
 
