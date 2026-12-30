@@ -1,4 +1,6 @@
-# ShuttleMotion P11.2 • open edition
+# ShuttleMotion P12 • open edition
+
+P12 adds Cloudflare rooms, direct WebRTC with WebSocket fallback and optional, consent-based statistics. See docs/P12_VI.md and cloud/ for deployment and reporting. Do not reuse another operator's credentials.
 
 P11.2 moves the link to the license and matching source from the settings header to the end of the settings list.
 
@@ -13,7 +15,7 @@ Copyright © 2026 ShuttleMotion contributors. The program and adapted model in t
 
 ## Run and reproduce
 
-Use Node 26, npm, Python 3.11 and Windows PowerShell. From the extracted directory run `npm ci`, `npm test` and `npm run dev`. To reproduce this web build run `npm run package:pages`. Serve artifacts/pages-open on localhost or HTTPS. All runtime assets and the exported model are under public. The optional private hosting and Windows targets are outside this edition. Local camera access is opt-in. The Pages edition keeps the camera and usage history on the user's device.
+Use Node 26, npm, Python 3.11 and Windows PowerShell. From the extracted directory run `npm ci`, `npm test` and `npm run dev`. To reproduce this web build run `npm run package:pages`. Serve artifacts/pages-open on localhost or HTTPS. All runtime assets and the exported model are under public. The optional private hosting and Windows targets are outside this edition. Local camera access is opt-in. Video processing stays local. With separate consent, the Pages edition sends aggregate activity and survey responses to the configured Worker.
 
 ## Model and modifications
 
