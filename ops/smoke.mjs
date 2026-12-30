@@ -5,12 +5,16 @@ const production=target==='production'
 const {edge}=config(target)
 const site=production?'https://nguyen-ba-thanh.github.io/ShuttleMotion/':edge+'/'
 const expected=process.argv[3]||process.env.GITHUB_SHA
+// A rollout can temporarily serve the previous release or fall through to
+// the API for a missing asset. Poll fresh responses until one full set agrees.
+let attempt=0
 const get=async file=>{
- const r=await fetch(site+file+'?release='+expected,{cache:'no-store',signal:AbortSignal.timeout(16000)})
+ const r=await fetch(site+file+'?release='+expected+'&probe='+attempt,{cache:'no-store',signal:AbortSignal.timeout(16000)})
  assert.equal(r.status,200,file+' returned '+r.status)
  return r
 }
 await retry(async()=>{
+ attempt++
  const release=await (await get('release.json')).json()
  assert.equal(release.target,target)
  assert.equal(release.sha,expected)
@@ -22,4 +26,4 @@ await retry(async()=>{
  const about=await (await get('about.html')).text()
  assert(about.includes(production?'./ShuttleMotion-':'/'+expected+'.zip'))
  console.log(target,release)
-},production?24:8,5000)
+},production?24:36,5000)
