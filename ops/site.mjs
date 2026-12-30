@@ -6,7 +6,7 @@ const target=process.argv[2]
 const tool=process.platform==='win32'?'powershell.exe':'pwsh'
 const url=target==='local'?'http://127.0.0.1:8792':config(target).edge
 execFileSync(tool,['-NoProfile','-File','scripts/package-web.ps1','-Pages','-OpenSource'],{
- stdio:'inherit',env:{...process.env,VITE_LIVE_URL:url}
+ stdio:'inherit',env:{...process.env,VITE_LIVE_URL:url,VITE_CI_SIM_ONLY:target==='local'&&process.env.GITHUB_ACTIONS?'1':'0'}
 })
 const out='artifacts/pages-open'
 const sha=process.env.GITHUB_SHA||execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()

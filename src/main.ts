@@ -986,7 +986,8 @@ function animate(now:number){
   // Keep the room list responsive when several clients share the GPU.
   if(!el<HTMLDialogElement>('lab').open&&(game||!el<HTMLDialogElement>('club').open||now-lastScene>250)){
     if(arena)arena.coach=board?.duel.level===-1||input==='replay'?undefined:coach
-    arena?.render(game,reduced.checked,room.viewer?undefined:live,mirror&&!room.viewer)
+    // Hosted CI exercises controls, inference, physics and transport without drawing every 3D frame.
+    if(import.meta.env.VITE_CI_SIM_ONLY!=='1')arena?.render(game,reduced.checked,room.viewer?undefined:live,mirror&&!room.viewer)
     lastScene=now
   }
   requestAnimationFrame(animate)
