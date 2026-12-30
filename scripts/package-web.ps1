@@ -70,6 +70,7 @@ if($Pages){
   $license=if(Test-Path 'LICENSE'){'LICENSE'}else{'.racket-work/p8-source/LICENSE'}
   Copy-Item -LiteralPath $license -Destination (Join-Path $site 'AGPL-3.0.txt')
   Copy-Item -LiteralPath 'scripts/OPEN_SOURCE.md' -Destination (Join-Path $site 'SOURCE.txt')
+  Copy-Item -LiteralPath 'COPYRIGHT.txt' -Destination $site
   Copy-Item -LiteralPath 'scripts/about.html' -Destination (Join-Path $site 'about.html')
   & python scripts/package-source.py @allow
   if($LASTEXITCODE){throw 'Matching AGPL source required for Pages'}

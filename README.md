@@ -1,4 +1,8 @@
-# ShuttleMotion P12 • open edition
+# ShuttleMotion • open edition
+
+**Copyright © 2026 [Nguyễn Bá Thành](https://github.com/Nguyen-Ba-Thanh) and ShuttleMotion contributors.**
+
+[GNU AGPL v3](LICENSE) · [Thông báo bản quyền / Copyright notice](COPYRIGHT.txt) · [Play ShuttleMotion](https://nguyen-ba-thanh.github.io/ShuttleMotion/)
 
 Continuous delivery and maintenance instructions are in [docs/CICD_VI.md](docs/CICD_VI.md).
 
@@ -13,7 +17,7 @@ P11 adds calibrated court geometry, deep lifts and clears, high or low drops and
 The coach includes opt-in on-device technique feedback, a local two-up 3D motion viewer, personal animation adjustments, six practice routines, video review and three single-player shot variants. The web build keeps existing online room rules and the five-point racket model. Read [docs/COACH_VI.md](docs/COACH_VI.md) in this archive for usage, assumptions and tests.
 
 This notice applies to the open edition distributed with this archive.
-Copyright © 2026 ShuttleMotion contributors. The program and adapted model in this edition are free software under GNU AGPL version 3. You may copy, modify and redistribute under that license. There is no warranty. See LICENSE in this archive and AGPL-3.0.txt on the site. Modified on 30 December 2026 for the motion coach, training, movement, local review, personal shot editor and shuttle physics. Third-party materials retain their respective notices.
+Copyright © 2026 ShuttleMotion contributors. The program and adapted model in this edition are free software under GNU AGPL version 3. You may copy, modify and redistribute under that license. There is no warranty. See LICENSE in this archive and AGPL-3.0.txt on the site. Modified on 30 December 2026 for the motion coach, training, movement, local review, personal shot editor, shuttle physics and Địa ngục singles opponent. Third-party materials retain their respective notices.
 
 ## Run and reproduce
 

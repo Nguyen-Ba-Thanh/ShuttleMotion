@@ -56,6 +56,7 @@ for name in sys.argv[1:]+['models/racket/racket.onnx','models/racket/racket.json
 for p in site.glob('*-LICENSE.txt'):
     add(p,'public/'+p.name)
 add(site/'AGPL-3.0.txt','LICENSE')
+add(site/'COPYRIGHT.txt','COPYRIGHT.txt')
 add('scripts/OPEN_SOURCE.md','README.md')
 for name,digest in [('pose.json','0ba741d96689e0f650cc7003c6015369cfdf9a738955bd5c2591d3669ae322c2'),
                     ('pose.npz','a5926a9d66940954c4a3890de08f6c81a98a2e4419026949c00e6e6031f77866')]:

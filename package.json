@@ -1,6 +1,8 @@
 {
   "name": "shuttlemotion",
   "version": "1.0.0",
+  "author": "Nguyễn Bá Thành (https://github.com/Nguyen-Ba-Thanh)",
+  "license": "AGPL-3.0-only",
   "scripts": {
     "package:pages": "powershell -NoProfile -File scripts/package-web.ps1 -Pages -OpenSource",
     "package:pages:independent": "powershell -NoProfile -File scripts/package-web.ps1 -Pages",
