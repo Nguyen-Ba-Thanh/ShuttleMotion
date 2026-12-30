@@ -1,5 +1,7 @@
 # ShuttleMotion P12 • open edition
 
+Continuous delivery and maintenance instructions are in [docs/CICD_VI.md](docs/CICD_VI.md).
+
 P12 adds Cloudflare rooms, direct WebRTC with WebSocket fallback and optional, consent-based statistics. See docs/P12_VI.md and cloud/ for deployment and reporting. Do not reuse another operator's credentials.
 
 P11.2 moves the link to the license and matching source from the settings header to the end of the settings list.
