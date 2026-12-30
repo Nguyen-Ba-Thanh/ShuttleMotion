@@ -70,7 +70,7 @@ test('camera denial preserves simulation and reports missing racket files',async
   await page.getByRole('button',{name:'Tập phòng thủ'}).click()
   await expect(page.locator('#phase')).toContainText('Cầu đến',{timeout:20_000})
   await page.evaluate(()=>window.scrollTo(0,0))
-  await page.screenshot({path:'docs/evidence/'+evidence+'-defense.png'})
+  await page.screenshot({path:(process.env.SM_EDGE_TEST?'artifacts/':'docs/evidence/')+evidence+'-defense.png'})
   await expect(page.locator('#feedback')).toContainText(/muộn|lưới/,{timeout:12_000})
 })
 test('local pose WASM loads on a synthetic camera and the preview can be hidden',async({page})=>{

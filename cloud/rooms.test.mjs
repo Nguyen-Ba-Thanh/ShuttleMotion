@@ -7,7 +7,7 @@ function client(t){
  const ws=new WebSocket(root.replace('http','ws')+'/live',{origin})
  const inbox=[]
  ws.on('message',data=>inbox.push(JSON.parse(data)))
- t.after(()=>ws.close())
+ t.after(()=>ws.terminate())
  return {open:new Promise((ok,fail)=>{ws.once('open',ok);ws.once('error',fail)}),
  send:(kind,extra={})=>ws.send(JSON.stringify({kind,mode:'keyboard',...extra})),
  async read(kind){

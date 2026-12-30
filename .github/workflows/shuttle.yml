@@ -37,7 +37,195 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run test:server
-      - name: Local D1, packaged game, camera denial and WebSocket rally
-        run: node ops/ci.mjs
+      - name: Guard release inputs and test reports
+        run: |
+          node ops/guard.mjs
+          node --test cloud/reports.test.mjs
+      - name: Rehearse D1 migrations
+        timeout-minutes: 2
+        run: node_modules/.bin/wrangler d1 migrations apply DB --local -c cloud/wrangler.toml
+      - name: Package browser game
+        timeout-minutes: 2
+        run: node ops/site.mjs local
+      - name: Test local Worker, camera denial and WebSocket rally
+        timeout-minutes: 7
+        run: node ops/ci.mjs --prepared
       - name: Dependency advisories
         run: npm audit --omit=dev --audit-level=critical
+  staging:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    environment: cloudflare
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Build trial site
+        run: node ops/site.mjs staging
+      - name: Deploy isolated trial site and migrate trial D1
+        id: worker
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: node ops/edge.mjs staging deploy
+      - run: node ops/edge.mjs staging check
+      - if: steps.worker.outputs.unchanged != 'true'
+        run: node ops/smoke.mjs staging
+      - name: Restore previous staging Worker
+        if: failure() && steps.worker.outputs.changed == 'true' && steps.worker.outputs.previous != ''
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          PREVIOUS: ${{ steps.worker.outputs.previous }}
+        run: node ops/edge.mjs staging rollback "$PREVIOUS"
+  package:
+    needs: staging
+    if: github.event_name == 'push' || inputs.target == 'production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Assemble public release
+        run: node ops/site.mjs production
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: gh-pages
+          path: artifacts/previous
+          persist-credentials: false
+      - name: Preserve published source downloads and cached chunks
+        run: |
+          cp -an artifacts/previous/*.zip artifacts/pages-open/
+          cp -an artifacts/previous/assets/. artifacts/pages-open/assets/
+          test "$(du -sb artifacts/pages-open | cut -f1)" -lt 950000000
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: artifacts/pages-open
+          name: site-${{ github.run_attempt }}
+  backend:
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: cloudflare
+    outputs:
+      changed: ${{ steps.worker.outputs.changed }}
+      previous: ${{ steps.worker.outputs.previous }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Apply compatible D1 migrations and deploy Worker
+        id: worker
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: node ops/edge.mjs production deploy
+      - run: node ops/edge.mjs production check
+  publish:
+    needs: backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        id: pages
+        with:
+          artifact_name: site-${{ github.run_attempt }}
+      - name: Verify deployed version, bundle, model, CSP and license
+        run: node ops/smoke.mjs production
+  remember:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: gh-pages
+          path: snapshot
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site-${{ github.run_attempt }}
+          path: bundle
+      - name: Save verified public files for rollback
+        run: |
+          tar -xf bundle/artifact.tar -C snapshot
+          cd snapshot
+          test "$(jq -r .sha release.json)" = "$GITHUB_SHA"
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --all
+          git diff --cached --quiet || git commit -m "Verified site from $GITHUB_SHA"
+          git push origin HEAD:gh-pages
+  restore-api:
+    needs: [backend, publish]
+    if: always() && needs.backend.outputs.changed == 'true' && needs.backend.outputs.previous != '' && (needs.backend.result == 'failure' || needs.publish.result == 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment: cloudflare
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Restore previous production Worker
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          PREVIOUS: ${{ needs.backend.outputs.previous }}
+        run: node ops/edge.mjs production rollback "$PREVIOUS"
+  restore-web:
+    needs: publish
+    if: always() && needs.publish.result == 'failure'
+    environment: github-pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: gh-pages
+          persist-credentials: false
+          path: verified
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          name: rollback-${{ github.run_attempt }}
+          path: verified
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+        with:
+          artifact_name: rollback-${{ github.run_attempt }}

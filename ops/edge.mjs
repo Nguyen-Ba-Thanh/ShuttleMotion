@@ -45,7 +45,7 @@ if(action==='rollback'){
  }
 }else if(action==='check'){
  await retry(async()=>assert.equal(await health(),revision),5)
- execFileSync(process.execPath,['--test','cloud/rooms.test.mjs'],{
+ execFileSync(process.execPath,['--test','--test-timeout=35000','cloud/rooms.test.mjs'],{
   stdio:'inherit',env:{...process.env,SM_EDGE:edge,SM_ORIGIN:origin}
  })
 }else throw Error('Expected deploy, check or rollback')
