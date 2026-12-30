@@ -15,3 +15,14 @@ START_HERE.md
 ShuttleMotion_Master.md
 ShuttleMotion_Kit.zip
 docs/superpowers/
+artifacts/
+.wrangler/
+.dev.vars*
+.env*
+.shuttle-data/
+.racket-work/
+.racket-env/
+*.sqlite*
+*.pem
+*.key
+admin-key.txt

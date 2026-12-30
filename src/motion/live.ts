@@ -48,10 +48,12 @@ export class LiveTracker{
    const p=raw[i]
    return p&&p.visibility>=.42&&[p.x,p.y,p.z].every(n=>Number.isFinite(n)&&Math.abs(n)<2.5)
   }
-  if(![11,12,23,24].every(valid))return
+  if(![11,12].every(valid))return
+  const hips=valid(23)&&valid(24)
   const at=(i:number)=>new V(-raw[i].x,-raw[i].y,raw[i].z)
-  const center=at(23).lerp(at(24),.5)
-  const length=at(11).lerp(at(12),.5).distanceTo(center)
+  const shoulders=at(11).lerp(at(12),.5)
+  const center=hips?at(23).lerp(at(24),.5):shoulders.clone().add(new V(0,-.5,0))
+  const length=shoulders.distanceTo(center)
   if(length<.19||length>.9)return
   if(now-this.last>410){this.reset();this.since=now}
   const delta=(now-this.last)/1000
@@ -59,7 +61,7 @@ export class LiveTracker{
   for(let i=0;i<33;i++)if(valid(i))this.joints[i].update(at(i).sub(center),now)
   const diff=(a:number,b:number)=>this.joints[a].value.clone().sub(this.joints[b].value)
   const confidence=(...ids:number[])=>Math.min(...ids.map(i=>ease((250-(now-this.joints[i].time))/165)))
-  const vertical=diff(11,23).add(diff(12,24))
+  const vertical=hips?diff(11,23).add(diff(12,24)):new V(0,1,0)
   const torso=orientation(diff(12,11),vertical)
   const head=confidence(7,8,0)?orientation(diff(8,7),diff(7,11).add(diff(8,12))):torso.clone()
   const build=(n:number):Side=>{
@@ -70,15 +72,26 @@ export class LiveTracker{
    const knee=diff(25+n,23+n).setLength(.455).add(hip)
    const ankle=diff(27+n,25+n).setLength(.455).add(knee)
    const toe=diff(31+n,29+n).normalize()
-   const shaft=lower.clone().normalize().add(new V(0,.85,-.33))
+   const shaft=lower.clone().normalize()
    if(confidence(19+n,15+n))shaft.addScaledVector(diff(19+n,15+n).normalize(),.35)
+   const points=frame.racket?.points
+   if(points&&n===(frame.handedness==='right'?1:0)){
+    // The camera measures only screen direction. Keep the depth estimate from the arm.
+    const dx=(points.butt.x-points.tip.x)*frame.width,dy=(points.butt.y-points.tip.y)*frame.height
+    const length=Math.hypot(dx,dy)
+    if(length>1&&Number.isFinite(length)){
+     const target=new V(dx/length,dy/length,shaft.z)
+     shaft.normalize().lerp(target.normalize(),.8)
+    }
+   }
    return {elbow,wrist,hip,knee,ankle,toe,shaft:shaft.normalize(),
-    arm:confidence(13+n,15+n),leg:confidence(25+n,27+n)}
+    arm:confidence(13+n,15+n),leg:hips?confidence(25+n,27+n):0}
   }
   const left=build(0),right=build(1)
   const support=[left,right].filter(s=>s.leg>.25)
   const height=support.length?clamp(.09-Math.min(...support.map(s=>s.ankle.y)),.38,1.08):.87
-  const centerX=(frame.landmarks[23]?.x+frame.landmarks[24]?.x)/2
+  const i=hips?23:11
+  const centerX=(frame.landmarks[i]?.x+frame.landmarks[i+1]?.x)/2
   const x=Number.isFinite(centerX)?clamp((.5-centerX)*3,-.85,.85):0
   const previous=this.pose
   const blend=1-Math.exp(-delta*23)

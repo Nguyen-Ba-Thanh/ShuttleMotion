@@ -1,0 +1,23 @@
+name = "shuttlemotion-live"
+main = "index.mjs"
+compatibility_date = "2026-05-01"
+workers_dev = true
+preview_urls = false
+[observability]
+enabled = false
+[vars]
+ORIGIN = "https://nguyen-ba-thanh.github.io"
+[[durable_objects.bindings]]
+name = "LOBBY"
+class_name = "Lobby"
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Lobby"]
+[[d1_databases]]
+binding = "DB"
+database_name = "shuttlemotion-reports"
+database_id = "6adf51f3-dabf-4912-b2d0-fb50b43c62fe"
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "1001"
+simple = {limit = 60, period = 60}

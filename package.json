@@ -2,14 +2,25 @@
   "name": "shuttlemotion",
   "version": "1.0.0",
   "scripts": {
-    "test": "vitest run src",
+    "package:pages": "powershell -NoProfile -File scripts/package-web.ps1 -Pages -OpenSource",
+    "package:pages:independent": "powershell -NoProfile -File scripts/package-web.ps1 -Pages",
+    "package:private": "powershell -NoProfile -File scripts/package-web.ps1 -PrivateRacket",
+    "start:private": "node server/start.mjs --private-racket",
+    "package:rooms": "npm run package:web && powershell -NoProfile -File scripts/package-rooms.ps1",
+    "test": "vitest run --dir src",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "package:web": "powershell -NoProfile -File scripts/package-web.ps1",
+    "package:windows": "npm run build && powershell -NoProfile -File scripts/windows.ps1",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test:e2e": "playwright test",
-    "setup:vision": "node scripts/setup-vision.mjs"
+    "setup:vision": "node scripts/setup-vision.mjs",
+    "start": "node server/start.mjs",
+    "report": "node server/report.mjs",
+    "test:server": "node --test server/hub.test.mjs server/private-racket.test.mjs",
+    "lan": "node server/start.mjs --lan"
   },
   "type": "module",
   "devDependencies": {
@@ -19,12 +30,15 @@
     "typescript": "6.0.3",
     "typescript-eslint": "8.76.0",
     "vite": "8.4.4",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
   },
   "dependencies": {
     "@dgreenheck/ez-tree": "1.1.0",
     "@mediapipe/tasks-vision": "1.4.0",
     "onnxruntime-web": "1.31.1",
-    "three": "0.187.0"
+    "peerjs": "1.5.5",
+    "three": "0.187.0",
+    "ws": "8.23.4"
   }
 }

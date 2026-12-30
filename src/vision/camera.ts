@@ -9,7 +9,9 @@ export class Camera {
   private seq=0
   private last=0
   hand:Hand='right'
-  constructor(readonly video:HTMLVideoElement,private pose:(frame:PoseFrame)=>void,private status:(text:string)=>void) {}
+  outline=true
+  constructor(readonly video:HTMLVideoElement,private pose:(frame:PoseFrame)=>void,private status:(text:string)=>void,
+              private capture?:(time:number)=>void) {}
   async start(deviceId?:string) {
     this.stop()
     const generation=this.generation
@@ -59,9 +61,10 @@ export class Camera {
       if(this.busy||!this.worker)return
       this.busy=true
       try{
+        this.capture?.(now)
         const bitmap=await createImageBitmap(this.video)
         if(generation!==this.generation || !this.worker){bitmap.close();return}
-        this.worker.postMessage({bitmap,seq:++this.seq,captureMs:now},[bitmap])
+        this.worker.postMessage({bitmap,seq:++this.seq,captureMs:now,right:this.hand==='right',outline:this.outline},[bitmap])
       }catch{
         if(generation===this.generation)this.busy=false
       }

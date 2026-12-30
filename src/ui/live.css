@@ -1,0 +1,71 @@
+#openLive,#toggleChat,.clubTop,.searchCourt,#myCourt,#comment,.courtRow,#emotes,#stars{display:flex;align-items:center;gap:9px}
+#openLive,#randomCourt{width:100%;background:#163f42;color:var(--mint);border:1px solid #70eac157;min-height:44px}
+#openLive span{margin-left:auto;color:#e6fffa;font-size:12px}
+#openLive i,#toggleChat i{background:var(--mint);box-shadow:0 0 10px #80ffc4aa;border-radius:100%;width:7px;height:7px}
+#duel .surveyLink,#refreshRooms,#online summary{font-size:12px;background:none;color:var(--muted);border:0}
+#duel .surveyLink{display:block;margin:6px auto 0}
+dialog,#social,#chatToast{color:#f2fafb;border:1px solid #c4ecf332;background:linear-gradient(155deg,#13323bfa,#071c26fa);border-radius:20px;box-shadow:0 14px 58px #00121566}
+dialog{width:min(494px,94vw);max-height:94dvh;padding:22px;scrollbar-width:thin}
+dialog::backdrop{background:#03191f94;backdrop-filter:blur(5px)}
+.clubTop,#myCourt,#emotes,#stars{justify-content:space-between}
+dialog h2{font-size:24px;margin:4px 0}
+dialog small{color:var(--mint);font-weight:700;font-size:10px;letter-spacing:1.8px}
+dialog p,#chatToast,#messages,.courtRow{font-size:13px;line-height:1.48}
+dialog p{margin:12px 0;color:#c8dcdf}
+#myCourt{margin:16px 0;min-height:102px;border:1px solid #d5ffdb45;border-radius:14px;padding:16px;background-size:cover;background-position:center 60%}
+#myCourt strong,#inviteNumber{display:block;margin-top:5px}
+#myCourt strong{text-shadow:0 1px 6px #001517}
+#myCourt small{color:#ffe2ab}
+.searchCourt input,#message{flex:1;width:0;color:white;background:#021820;border:1px solid var(--line);height:40px;border-radius:9px;padding:0 12px;font-size:14px}
+#randomCourt{margin:10px 0 14px}
+#courtList,#messages{max-height:23vh;overflow:auto;scrollbar-width:thin;overflow-wrap:anywhere}
+.courtRow{border-top:1px solid var(--line);padding:9px 0}
+.courtRow div{flex:1}
+.courtRow span{color:var(--muted);font-size:12px;display:block}
+.courtRow b,#stars .lit,#inviteNumber{color:var(--gold)}
+#waitingCourt{text-align:center;padding:28px 0}
+#inviteNumber{font-size:42px;letter-spacing:6px;font-variant-numeric:tabular-nums}
+#clubStatus,#sentRating{color:var(--mint)}
+.clubNote{border-top:1px solid var(--line);font-size:12px;margin:8px 0 0;padding-top:12px;color:var(--muted)}
+#social{position:fixed;z-index:5;right:var(--edge);top:78px;width:min(316px,92vw);padding:6px;border-radius:15px}
+#social button{padding:6px 9px;min-height:34px;font-size:12px}
+#toggleChat{flex:1;border:none;font-weight:700}
+#audience{color:var(--mint);font-weight:500}
+#chatToggleText{margin-left:auto;color:var(--gold)}
+#messages{min-height:76px;max-height:min(32vh,260px);padding:6px}
+#messages p{margin:6px 0}
+#messages b{color:var(--mint)}
+#ping{padding-right:5px;color:var(--mint)}
+#chatPane>.clubTop{padding:4px}
+#emotes button{font-size:19px;padding:5px;flex:1}
+#comment{margin-top:6px}
+#chatToast{position:absolute;right:0;top:110%;padding:10px 16px;overflow-wrap:anywhere;max-width:100%;pointer-events:none}
+#stars button{flex:1;font-size:26px;color:#a4b3b7;padding:5px}
+#survey label{justify-content:flex-start;color:var(--mint)}
+.optStats{display:flex;justify-content:flex-start;color:#b9d8dc;font-size:12px;line-height:1.45}
+.optStats input{flex-shrink:0}
+body:not(.playing) #social,body.watching :is(#pause,#cameraPanel,#legend,#shotNote){display:none}
+@media(max-width:800px),(max-height:550px){
+ #social{top:auto;bottom:62px;width:min(286px,91vw)}
+ #chatToast{top:auto;bottom:110%}
+ #messages{max-height:22vh;min-height:38px}
+ #social button{padding:5px}
+ dialog{padding:14px}
+ .searchCourt{gap:5px}.searchCourt button{padding:6px}
+ #myCourt{padding:10px}
+}
+.clubMode{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:12px;font-size:13px;color:var(--mint);font-weight:650}
+#switchMode{padding:6px 10px;min-height:34px;font-size:12px}
+.courtRow em{display:inline-block;border-radius:5px;background:#254451;padding:1px 6px;margin-left:7px;color:#d9ebff;font:600 11px/1.6 "Segoe UI",sans-serif;vertical-align:middle}
+.courtRow em[data-mode=camera]{background:#184d44;color:var(--mint)}
+.courtRow button[data-change=true]{color:var(--gold);font-size:12px}
+@media(max-width:430px){.clubMode{font-size:12px}#switchMode{padding:5px 6px}.courtRow em{margin-left:4px}.courtRow button{padding:7px}}
+#createCourt{flex-shrink:0;max-width:53%;line-height:1.35}
+@media(max-width:430px){#createCourt{padding:8px;font-size:12px}#myCourt strong{font-size:13px}}
+#survey.research p{font-size:14px;line-height:1.5;color:#d0e5e7}
+#survey.research textarea{padding:12px;margin:10px 0;background:#071a20;border:1px solid var(--line);border-radius:10px;color:white;font:inherit;resize:vertical}
+#survey.research textarea:disabled{opacity:.65}
+#survey.research textarea+button{width:100%;color:var(--mint)}
+#survey.research label{display:flex;gap:8px;align-items:center}
+#survey.research #sentRating{color:var(--mint)}
+#duel .surveyLink{color:#a9e0da;text-decoration:underline;text-underline-offset:4px}

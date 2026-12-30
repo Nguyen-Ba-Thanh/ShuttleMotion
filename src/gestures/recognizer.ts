@@ -1,12 +1,17 @@
 import type { Shot } from '../sim/drill'
+import {CameraPlay,type Incoming} from './cameraPlay'
 import type { Hand, PoseFrame, Point3 } from '../vision/types'
 
 type Phase = 'idle'|'preparation'|'swing'|'contact'|'recovery'
-export type GestureEvent = Readonly<{id:string;captureMs:number;kind:Shot|'jump';direction:-1|0|1;phase:'contact';quality:number;source:'body'|'equipment';handedness:Hand}>
+export type GestureEvent = Readonly<{id:string;captureMs:number;power?:number;racketSpeed?:number;kind:Shot|'jump';direction:-1|0|1;phase:'contact';quality:number;source:'body'|'equipment';handedness:Hand}>
 export interface GestureRecognizer {reset():void;update(frame:PoseFrame):readonly GestureEvent[]}
 const good=(p:Point3|undefined)=>p && p.visibility>=.55
 export class Heuristic implements GestureRecognizer {
   phase:Phase='idle'
+  playing=false
+  private play=new CameraPlay()
+  incoming?:Incoming
+  get servicePhase(){return this.play.service.phase}
   serving=false
   equipment=false
   lowImpact=false
@@ -22,10 +27,16 @@ export class Heuristic implements GestureRecognizer {
   private release=false
   private swingAt=0
   reset(){
+    this.play=new CameraPlay()
     this.phase='idle';this.previous=undefined;this.readyFor=undefined
     this.release=false;this.lastRacket=-Infinity;this.neutral=undefined;this.dipped=false;this.jumped=false
   }
   update(frame:PoseFrame):readonly GestureEvent[] {
+    if(this.playing){
+      const events=this.play.update(frame,this)
+      this.phase=events.some(e=>e.kind!=='jump')?'contact':'idle'
+      return events
+    }
     const l=frame.landmarks
     const right=frame.handedness==='right'
     const [wrist,free,ls,rs,lh,rh,lf,rf]=[l[right?16:15],l[right?15:16],l[11],l[12],l[23],l[24],l[29],l[30]]

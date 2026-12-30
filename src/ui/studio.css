@@ -1,0 +1,86 @@
+#lab:has(#studio:not([hidden])){width:min(1010px,96vw)}
+#studio .builderBar,.builderGrid,.moveActions,#studioSave,.charts,.sliders,#skillList,#removeBox{display:grid;gap:11px}
+.builderBar{grid-template-columns:1.4fr 1fr .62fr auto;align-items:end;margin-bottom:14px}
+.builderGrid{grid-template-columns: minmax(0,.91fr) minmax(0,1.25fr);gap:14px}
+#studio :is(input,select,button){font:inherit;max-width:100%;min-width:0;font-size:14px}
+#studio button{min-height:42px;font-weight:650}
+#studio .builderBar label,#studio .skillRange,#studio #shiftControl{display:grid;gap:5px;min-width:0;font-size:13px;color:#c6dbe3}
+#studio .builderBar :is(input,select){width:100%;border:1px solid #9ac6d345;border-radius:10px;background-color:#102d39;color:#fff;height:42px;padding:6px 10px}
+#skillName::placeholder{color:#a3bcc5}
+#studio .labCard{gap:10px;padding:15px}
+#studio .labHeading{min-height:25px}
+#studio #defaultFlight{font-size:12px;padding:3px 8px;min-height:29px;background:#143944}
+#moveDisplay{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex:1;min-height:150px;max-height:242px;border-radius:12px;background:radial-gradient(ellipse at 50% 40%,#153d47,#071a23)}
+#moveEmpty{position:absolute;inset:8px;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:12px;color:#abc8d1}
+#moveEmpty svg{width:78%;max-height:80%}
+#moveCanvas{display:block;width:100%;height:auto;max-height:235px;object-fit:contain}
+#studio #captureMessage{color:var(--gold);min-height:38px}
+#studio #moveBadge{font-size:12px;color:var(--mint)}
+.moveActions{grid-template-columns:1.5fr 1fr}
+#studio #captureMove{background:#164845;color:#b8ffec;border-color:#81e8cc80}
+#studio summary{cursor:pointer;color:#bedee8;font-size:13px;padding:6px 0}
+#studio details input{margin-top:6px;font-size:12px}
+#studio #shiftControl{display:flex;align-items:center;gap:8px}
+#shiftControl input{flex:1}
+.charts{grid-template-columns:40% 1fr;padding:10px 5px 6px;border-radius:12px;background:#071c26;align-items:start}
+.charts>div{min-width:0}
+.charts svg{display:block;width:100%;max-height:160px}
+.charts text{fill:#acccd6;font-size:13px}
+#flightMap{cursor:crosshair;touch-action:none;user-select:none}
+#flightChart{height:125px}
+.plotTitle,#flightReadout{text-align:center;font-size:12px;color:#bad2d9}
+#flightReadout{color:var(--mint);font-weight:650}
+.sliders{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}
+#studio .skillRange{gap:0}
+.skillRange span{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#studio output{color:#ffe1a3;font-variant-numeric:tabular-nums}
+#studio input[type=range]{width:100%;height:31px;cursor:pointer;margin:0;accent-color:var(--mint)}
+#lab #flightNote{font-size:12px}
+#studioSave{grid-template-columns:1fr auto auto;align-items:center;border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:14px}
+#skillStatus,#removeText{font-size:13px;line-height:1.45;color:var(--gold)}
+#skillList{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}
+#skillList article{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#102b36;min-width:0}
+#skillList article div{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px}
+#skillList article small{display:block;color:#c1d6dc}
+#studio #skillList button{padding:6px 9px;font-size:13px}
+#skillList button[data-remove],#confirmRemove{color:#ffbaac}
+#removeBox{grid-template-columns:1fr auto auto;align-items:center}
+#studio [hidden],#lab [hidden]{display:none!important}
+#studio :is(input,select,summary):focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:860px){
+ .builderGrid{grid-template-columns:1fr}
+ #lab nav{gap:9px}
+ #labControls{flex-wrap:wrap-reverse}
+ #studio #moveDisplay{min-height:192px}
+ #skillList{grid-template-columns:1fr}
+}
+@media(max-width:625px){
+ #lab nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 6px}
+ #lab nav button{min-height:36px;padding:5px 1px;font-size:12px}
+ .builderBar{grid-template-columns:1.25fr 1fr}
+ #studioSave{grid-template-columns:1fr 1fr}
+ #skillStatus{grid-column:1/-1}
+ #studio .labCard{padding:11px}
+ .charts{grid-template-columns:1fr 1.22fr;gap:4px}
+ #flightChart{height:auto}
+ .sliders{gap:4px 10px}
+ #studio .skillRange{font-size:12px}
+ #studio .skillRange span{flex-wrap:wrap}
+ #studio button{padding:6px 8px;min-height:44px}
+ .plotTitle,#flightReadout{font-size:11px}
+ #studio #moveDisplay{min-height:155px}
+}
+@media (max-height:510px){#lab nav{display:flex;flex-wrap:wrap;gap:3px 10px}}
+
+#studio .builderBar label,#studio .skillRange{grid-template-columns:minmax(0,1fr);justify-content:stretch}
+#studio #skillImport{margin:0;padding:0;border:none;background:none}
+#studio #skillImport summary{min-height:34px}
+#studioSave{position:sticky;bottom:-26px;z-index:2;background:#0a1f29;border-block:1px solid var(--line);margin-top:12px;padding:10px;border-radius:12px;box-shadow:0 -8px 24px #061b2555}
+#lab nav button{min-height:42px}
+#skillName{scroll-margin:38px}
+#studio #skillList article{scroll-margin-bottom:120px}
+@media(max-width:740px){#studioSave{bottom:-12px}#lab nav button{min-height:36px}}
+@media(max-height:570px){#studioSave{position:static}#studio #moveDisplay{min-height:140px}}
+@media(max-width:390px){#skillList article{display:grid;grid-template-columns:auto 1fr 1fr 1fr}#skillList article div{grid-column:2/-1}#skillList article button:first-of-type{grid-column:2}}
+#openStudio{width:100%;margin-top:8px;color:#a1f5d9;background:#17463f88;border-color:#559e8b77}
+#openStudio:hover{background:#25685c}

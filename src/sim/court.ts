@@ -1,4 +1,7 @@
 export const court = { halfWidth: 2.59, doublesWidth: 3.05, halfLength: 6.7, net: 1.524, service: 1.98 }
+// The tape is measured from the floor to its upper edge. A shallow parabola
+// interpolates the specified centre and post heights for mesh and collision.
+export const netHeight=(x:number)=>court.net+(1.55-court.net)*Math.min(1,Math.abs(x)/court.doublesWidth)**2
 export type Vec = { x: number; y: number; z: number }
 export const mix = (a: Vec, b: Vec, t: number): Vec => ({
   x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: a.z + (b.z - a.z) * t,
@@ -8,15 +11,16 @@ export const distance = (a: Vec, b: Vec) => Math.hypot(a.x-b.x, a.y-b.y, a.z-b.z
 export const gravity = 9.81
 export const step = 1 / 120
 export class Flight {
-  constructor(public p: Vec, public v: Vec) {}
+  constructor(public p: Vec, public v: Vec, public gravityScale=1) {}
+  clone(){return new Flight({...this.p},{...this.v},this.gravityScale)}
   advance(dt = step) {
     const previous = this.p
     const drag = .019 * Math.hypot(this.v.x, this.v.y, this.v.z)
-    this.v = { x: this.v.x * (1-drag*dt), y: this.v.y * (1-drag*dt)-gravity*dt, z: this.v.z * (1-drag*dt) }
+    this.v = { x: this.v.x * (1-drag*dt), y: this.v.y * (1-drag*dt)-gravity*this.gravityScale*dt, z: this.v.z * (1-drag*dt) }
     this.p = { x: previous.x + this.v.x*dt, y: previous.y + this.v.y*dt, z: previous.z + this.v.z*dt }
     if (previous.z !== 0 && previous.z * this.p.z <= 0) {
       const crossing = mix(previous, this.p, previous.z / (previous.z-this.p.z))
-      if (crossing.y <= court.net && Math.abs(crossing.x) <= court.doublesWidth) {
+      if (crossing.y <= netHeight(crossing.x) && Math.abs(crossing.x) <= court.doublesWidth) {
         this.p = {...crossing,z:0}
         return 'net'
       }

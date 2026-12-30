@@ -1,0 +1,17 @@
+{
+  "schema": 3,
+  "className": "badminton_racket",
+  "layout": "1x20xN",
+  "size": 160,
+  "view": "wrist",
+  "keypoints": [
+    "butt",
+    "throat",
+    "tip",
+    "rimA",
+    "rimB"
+  ],
+  "confidence": 0.15,
+  "iou": 0.45,
+  "sha256": "7ff14055525ed36fe757c984317f13a3d45d6f08f6f4fef5030f1563c7d2a1a4"
+}

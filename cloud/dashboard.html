@@ -1,0 +1,103 @@
+<!doctype html><html lang="vi"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>ShuttleMotion · Báo cáo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e5f6f3;background:#07171d;font:15px/1.55 system-ui,sans-serif}
+main{width:min(1150px,94%);margin:4vh auto}h1{font-size:clamp(26px,4vw,40px);margin:5px 0 18px;letter-spacing:-1px}
+small,a{color:#81dfc9}p,th,span{color:#b7cdd0}h2{font-size:18px;margin:0 0 14px}
+nav,form{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+input,select,button{font:inherit;border:1px solid #3a6066;color:inherit;padding:10px 14px;border-radius:9px;background:#102932}
+button{cursor:pointer;font-weight:650}button:hover,button.primary{background:#86e5c9;color:#072b2d}
+input{width:min(100%,330px)}article,section{border:1px solid #23464c;border-radius:16px;padding:18px;background:#10252e;overflow:auto}
+section{margin-top:18px}.cards,.split{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.split{grid-template-columns:1fr 1fr}.split section{min-width:0}strong{display:block;color:#ffdb8d;font-size:27px;line-height:1.5}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #23464c;padding:9px;white-space:nowrap}td:last-child{white-space:normal;overflow-wrap:anywhere}
+.bar{display:grid;grid-template-columns:100px 1fr 44px;gap:6px;align-items:center;margin:8px 0}.bar i{border-radius:4px;background:#77d7c1;height:12px}
+#note{min-height:24px}#timeline{max-height:320px;overflow:auto}
+@media(max-width:720px){.split{display:block}.cards{grid-template-columns:1fr 1fr}article,section{padding:12px}strong{font-size:22px}}
+@media print{body{background:white;color:black;font-size:11px}form,nav,#note{display:none}section,article{background:white;overflow:visible;break-inside:avoid}strong,span,p,small,th{color:#144}table{font-size:10px}td,th{padding:3px}#timeline{max-height:none}main{width:100%}}
+</style>
+<main><small>SHUTTLEMOTION　/　QUẢN TRỊ　·　UTC+7</small>
+<h1>Báo cáo hoạt động</h1>
+<form><input id="key" type="password" required autocomplete="off" aria-label="Khóa quản trị" placeholder="Khóa quản trị">
+<select id="period" aria-label="Khoảng thời gian"><option value="1">Hôm nay</option><option value="7">7 ngày</option><option selected value="30">30 ngày</option><option value="90">90 ngày</option><option value="365">365 ngày</option></select>
+<button class="primary">Xem báo cáo</button></form>
+<p id="note" role="status">Dữ liệu riêng tư. Khóa chỉ dùng trong tab hiện tại.</p>
+<div id="panel" hidden>
+<nav><button id="csv">CSV theo ngày</button><button id="games">CSV trận đấu</button><button id="excel">Excel XML</button><button id="print">In / PDF</button><button id="lock">Khóa báo cáo</button></nav>
+<p id="range"></p><div class="cards" id="cards"></div>
+<div class="split"><section><h2>Phiên truy cập theo ngày</h2><div id="timeline"></div></section>
+<section><h2>Đánh giá trải nghiệm</h2><div id="stars"></div><p id="rating"></p></section></div>
+<section><h2>Chế độ và điều khiển</h2><div id="modes"></div></section>
+<section><h2>Hiệu năng camera</h2><div id="ai"></div></section>
+<section><h2>Hoạt động hằng ngày</h2><div id="daily"></div></section>
+<section><h2>Góp ý gần nhất</h2><div id="comments"></div></section>
+<p>Chỉ tính người đồng ý. Mỗi mã trình duyệt đại diện cho một người dùng ước tính. Một phiên bắt đầu khi tải trang đã bật thống kê hoặc lúc đồng ý. Trực tuyến tính trong 90 giây gần nhất. Tỷ lệ quay lại tính đúng ngày thứ 1, 7 hoặc 30 cho người mới trong kỳ đã qua đủ số ngày theo dõi. Phiên và trận được quy về ngày bắt đầu. Số lượt xem là thời lượng xem trực tiếp. Trận chưa hoàn thành có thể vẫn đang diễn ra. Tỷ lệ nhận diện là tỷ lệ mẫu có tín hiệu, chưa đánh giá độ chính xác.</p>
+</div></main>
+<script>
+const $=id=>document.getElementById(id)
+const sum=(rows,k)=>rows.reduce((a,r)=>a+(r[k]||0),0)
+const div=(a,b,d=1)=>b?Number((a/b).toFixed(d)):'—'
+const pct=(a,b)=>b?div(100*a,b)+'%':'—'
+const mins=n=>div(n,60)+' phút'
+function el(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
+function table(id,rows){
+ const t=el('table','')
+ rows.forEach((row,i)=>{const tr=t.insertRow();row.forEach(v=>tr.append(el(i?'td':'th',v??'—')))})
+ $(id).replaceChildren(rows.length>1?t:el('span','Chưa có dữ liệu trong kỳ này.'))
+}
+function bars(id,rows){
+ const max=Math.max(...rows.map(r=>r[1]),1)
+ $(id).replaceChildren(...rows.map(([label,n])=>{
+  const r=el('div',''),bar=el('i','');r.className='bar'
+  bar.style.width=n/max*100+'%';r.append(el('span',label),bar,el('b',n));return r
+ }))
+}
+const kind={training:'Luyện tập',pvp:'Đấu mạng',bot:'Đấu máy'},mode={camera:'Camera',keyboard:'Bàn phím'}
+const venues=['Rừng xuân','Rừng hè','Rừng thu','Rừng đông','Vịnh xanh','Nhà thi đấu']
+let sheets={}
+function render({total:t,daily,matches,feedback,stars,since,today,cohorts}){
+ const games=matches.filter(m=>m.kind!=='training')
+ $('range').textContent=since+'  →  '+today+'   ·   Dữ liệu tự nguyện'
+ const cards=[['Người dùng',t.users],['Phiên truy cập',t.visits],['Đang trực tuyến',t.live],['Đỉnh trực tuyến',t.peak],['Quay lại ≥ 2 ngày',t.returningUsers],...[1,7,30].map(n=>{const c=cohorts.find(r=>r.n===n);return ['Quay lại ngày '+n,c?pct(c.retained,c.eligible):'—']}),
+ ['Thời gian online',mins(t.online)],['Chơi thực tế',mins(t.play)],['Xem trực tiếp',mins(t.watch)],['Phút / phiên',div(t.online,t.visits*60)],
+ ['Ván đã bắt đầu',sum(games,'games')],['Ván hoàn thành',sum(games,'finished')],['Phiên luyện tập',sum(matches,'games')-sum(games,'games')],['Chuỗi cầu dài nhất',Math.max(0,...games.map(r=>r.best))]]
+ $('cards').replaceChildren(...cards.map(([k,v])=>{const a=el('article',k);a.append(el('strong',v));return a}))
+ bars('timeline',daily.map(r=>[r.day,r.visits]))
+ bars('stars',[5,4,3,2,1].map(n=>[n+' sao',stars.find(r=>r.stars===n)?.n||0]))
+ $('rating').textContent=t.votes?t.rating+' / 5 từ '+t.votes+' lượt đánh giá':'Chưa có đánh giá'
+ const groups=[['Hình thức','Điều khiển','Số lượt','Hoàn thành','Phút chơi','Phút / lượt']]
+ for(const k of Object.keys(kind))for(const m of Object.keys(mode)){
+  const rows=matches.filter(r=>r.kind===k&&r.mode===m),n=sum(rows,'games')
+  if(n)groups.push([kind[k],mode[m],n,pct(sum(rows,'finished'),n),div(sum(rows,'seconds'),60),div(sum(rows,'seconds'),n*60)])
+ }
+ table('modes',groups)
+ $('ai').textContent=t.frames?t.frames+' mẫu · Có vị trí cơ thể '+pct(t.tracked,t.frames)+' · Có 5 điểm vợt '+pct(t.racket,t.frames)+' · Độ trễ trung bình '+div(t.lag,t.frames)+' ms':'Chưa có mẫu camera.'
+ const days=[['Ngày','Người dùng','Phiên','Online (s)','Chơi (s)','Xem (s)','Di động','Sao','Phiếu','Mẫu','Cơ thể','Vợt','Trễ (ms)'],...daily.map(d=>[d.day,d.users,d.visits,d.online,d.play,d.watch,d.mobile,d.rating,d.votes,d.frames,d.tracked,d.racket,div(d.lag,d.frames)])]
+ const play=[['Ngày','Loại','Điều khiển','Sân','Chạm','Kết nối','Lượt','Xong','Giây','Chuỗi tốt nhất','Ping (ms)'],...matches.map(m=>[m.day,kind[m.kind],mode[m.mode],venues[m.arena],m.goal,m.route,m.games,m.finished,m.seconds,m.best,m.ping])]
+ table('daily',days)
+ table('comments',[['Ngày','Sao','Nội dung'],...feedback.map(r=>[r.day,r.stars||'—',r.feedback])])
+ sheets={Ngay:days,Tran:play,Tong:[['Chỉ số','Giá trị'],...cards],CheDo:groups}
+ $('panel').hidden=false
+}
+function download(name,type,body){
+ const a=el('a','');a.download=name;a.href=URL.createObjectURL(new Blob([body],{type}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+function csv(k){download('ShuttleMotion-'+k+'.csv','text/csv','\uFEFF'+sheets[k].map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n'))}
+$('csv').onclick=()=>csv('Ngay');$('games').onclick=()=>csv('Tran')
+$('excel').onclick=()=>{
+ const ns='urn:schemas-microsoft-com:office:spreadsheet'
+ const xml=Object.entries(sheets).map(([name,rows])=>'<Worksheet ss:Name="'+name+'"><Table>'+rows.map(row=>'<Row>'+row.map(v=>'<Cell><Data ss:Type="'+(typeof v==='number'?'Number':'String')+'">'+String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;')+'</Data></Cell>').join('')+'</Row>').join('')+'</Table></Worksheet>').join('')
+ download('ShuttleMotion.xml','application/xml','<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="'+ns+'" xmlns:ss="'+ns+'">'+xml+'</Workbook>')
+}
+$('print').onclick=()=>window.print()
+$('lock').onclick=()=>{ $('key').value='';location.reload() }
+document.querySelector('form').onsubmit=async e=>{
+ e.preventDefault();$('panel').hidden=true;$('note').textContent='Đang tải…'
+ try{
+  const r=await fetch('/report?days='+$('period').value,{headers:{Authorization:'Bearer '+$('key').value.trim()},cache:'no-store'})
+  if(!r.ok)throw Error(r.status===401?'Khóa chưa đúng.':'Không thể tải báo cáo. Thử lại sau.')
+  render(await r.json());$('note').textContent='Cập nhật lúc '+new Date().toLocaleTimeString('vi-VN')
+ }catch(err){$('note').textContent=err.message}
+}
+</script></html>

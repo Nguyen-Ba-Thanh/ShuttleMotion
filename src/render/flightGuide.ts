@@ -24,8 +24,8 @@ export class FlightGuide extends T.Group{
   this.arc.frustumCulled=this.base.frustumCulled=false
   this.add(this.arc,this.base,this.landing,this.core)
  }
- update(flight:Flight|undefined,time:number){
-  this.visible=!!flight
+ update(flight:Flight|undefined,time:number,draw=true){
+  this.visible=!!flight&&draw
   if(!flight){this.flight=undefined;this.highPoint=0;return}
   if(this.flight!==flight){
    const {points,end}=forecast(flight)
@@ -39,6 +39,7 @@ export class FlightGuide extends T.Group{
    this.core.position.copy(this.landing.position)
    this.landing.material.color.setHex(end==='out'?0xff7351:gold)
   }
+  if(!draw)return
   // Stable time spacing conveys speed. Keep the tail fixed as the shuttle approaches.
   const start=Math.round((time-this.first)/step)
   let n=0

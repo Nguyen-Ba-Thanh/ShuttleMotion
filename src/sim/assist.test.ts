@@ -90,3 +90,31 @@ test.each([30,60,120])('a full center drill supports assisted returns at %i fps'
  expect(game.returns).toBe(6)
 })
 
+
+test('seed 42 keeps visible assisted contact in sync across render rates',()=>{
+ function play(fps:number,pose:'ground'|'apex'|'late'){
+  const g=new Drill('defense',{...roster[0].levels,jump:5},42)
+  g.humanSingles=true
+  const jump=pose!=='ground'
+  if(jump)g.jump()
+  const frames=pose==='apex'?fps*.4:pose==='late'?fps*5/6:0
+  for(let f=0;f<frames;f++)g.tick(1/fps)
+  g.phase='feed'
+  g.flight=new Flight({x:.4,y:jump?3.29:1.64,z:jump?3.12:2.62},{x:0,y:0,z:6})
+  g.input({id:'receive',at:g.time,shot:jump?'smash':'drive',lane:0})
+  const scheduled=g.swing?.at
+  const contacts=new Set<number>()
+  for(let f=0;f<fps*.2;f++){
+   g.tick(1/fps)
+   if(g.lastContact)contacts.add(g.lastContact.at)
+  }
+  expect(contacts.size,pose).toBe(pose==='late'?0:1)
+  if(g.lastContact)expect(Math.abs(g.lastContact.at-scheduled!)).toBeLessThanOrEqual(.009)
+  return g.lastContact?Math.round(g.lastContact.at*120):null
+ }
+ for(const state of ['ground','apex','late'] as const){
+  const reference=play(120,state)
+  expect(play(30,state)).toBe(reference)
+  expect(play(60,state)).toBe(reference)
+ }
+})

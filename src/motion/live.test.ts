@@ -1,5 +1,6 @@
 import {test,expect} from 'vitest'
-import {LiveTracker,contactBlend} from './live'
+import {Vector3} from 'three'
+import {FootPlant,LiveTracker,contactBlend} from './live'
 import type {PoseFrame} from '../vision/types'
 function frame(ms:number,lift=.5):PoseFrame{
  const points=Array.from({length:33},(_,i)=>({x:i%2?.1:-.1,y:0,z:0,visibility:1}))
@@ -10,6 +11,18 @@ function frame(ms:number,lift=.5):PoseFrame{
  for(const i of [25,26,27,28])points[i].y=i<27?.43:.88
  return {seq:ms,captureMs:ms,width:640,height:480,landmarks:points.map(p=>({...p,x:p.x+.5})),worldLandmarks:points,handedness:'right'}
 }
+test('stance absorbs small motion in court space and releases the toe on lift',()=>{
+ const plant=new FootPlant()
+ const root=new Vector3(0,0,3.7)
+ const foot=()=>new Vector3(.22,.09,.13)
+ plant.solve(foot(),root,true)
+ root.x=.03
+ expect(plant.solve(foot(),root,true).add(root).x).toBeCloseTo(.22)
+ const airborne=foot()
+ airborne.y=.2
+ expect(plant.solve(airborne,root,true).y).toBeCloseTo(.2)
+ expect(plant.solve(foot(),root,true).add(root).x).toBeCloseTo(.25)
+})
 test('world pose follows anatomical right wrist, depth, and scale independent limb lengths',()=>{
  const t=new LiveTracker()
  t.push(frame(0))
@@ -48,4 +61,16 @@ test('only a brief contact interval gets full racket control',()=>{
  expect(contactBlend(0)).toBe(1)
  expect(contactBlend(.11)).toBeLessThan(1)
  expect(contactBlend(.35)).toBe(0)
+})
+test('a measured shaft turns only the selected hand in mirrored camera coordinates',()=>{
+ const tracker=new LiveTracker()
+ const skeleton=frame(100)
+ tracker.push(skeleton)
+ const before=tracker.read(160)!
+ const point=(x:number)=>({x,y:.5,confidence:.9})
+ const points={butt:point(.2),throat:point(.5),tip:point(.7)}
+ tracker.push({...frame(166),racket:{x:.2,y:.4,w:.5,h:.2,confidence:.9,points}})
+ const after=tracker.read(200)!
+ expect(after.right.shaft.x).toBeLessThan(-.5)
+ expect(after.left.shaft.distanceTo(before.left.shaft)).toBeLessThan(.001)
 })

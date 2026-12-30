@@ -30,7 +30,13 @@ export function homography(quad:Quad) {
     for(let j=0;j<8;j++)if(j!==i)matrix[j]=matrix[j].map((value,k)=>value-matrix[j][i]*matrix[i][k])
   }
   const [a,b,c,d,e,f,g,h]=matrix.map(row=>row[8])
-  return ({x,y}:Point):Point=>({x:(a*x+b*y+c)/(g*x+h*y+1),y:(d*x+e*y+f)/(g*x+h*y+1)})
+  const project=({x,y}:Point):Point=>({x:(a*x+b*y+c)/(g*x+h*y+1),y:(d*x+e*y+f)/(g*x+h*y+1)})
+  project.inverse=({x,y}:Point):Point=>{
+    const A=a-g*x,B=b-h*x,D=d-g*y,E=e-h*y
+    const det=A*E-B*D
+    return {x:((x-c)*E-B*(y-f))/det,y:(A*(y-f)-D*(x-c))/det}
+  }
+  return project
 }
 export class FootFilter {
   point?:Point
@@ -38,9 +44,9 @@ export class FootFilter {
     if(airborne) return this.point
     const next={x:(front.x+back.x)/2,y:(front.y+back.y)/2}
     if(!this.point)this.point=next
-    else if(Math.hypot(next.x-this.point.x,next.y-this.point.y)>.035) this.point={
-      x:clamp(this.point.x+(next.x-this.point.x)*.32,-2,2),
-      y:clamp(this.point.y+(next.y-this.point.y)*.32,-1,2),
+    else if(Math.hypot(next.x-this.point.x,next.y-this.point.y)>.006) this.point={
+      x:clamp(this.point.x+(next.x-this.point.x)*.45,-2,2),
+      y:clamp(this.point.y+(next.y-this.point.y)*.45,-1,2),
     }
     return this.point
   }

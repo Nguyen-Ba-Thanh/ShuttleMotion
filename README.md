@@ -1,37 +1,30 @@
-# ShuttleMotion
+# ShuttleMotion P12 • open edition
 
-Bản thử nghiệm chạy trên Chrome và Edge máy tính. Có sân 3D, ba vận động viên thử nghiệm với chỉ số chỉnh được, bài phòng thủ 20 lượt, tập giao cầu và tập tự do.
+Continuous delivery and maintenance instructions are in [docs/CICD_VI.md](docs/CICD_VI.md).
 
-## Chạy trên máy
+P12 adds Cloudflare rooms, direct WebRTC with WebSocket fallback and optional, consent-based statistics. See docs/P12_VI.md and cloud/ for deployment and reporting. Do not reuse another operator's credentials.
 
-Sau khi cài đặt, mỗi lần mở ứng dụng chỉ cần chạy `npm run dev`.
+P11.2 moves the link to the license and matching source from the settings header to the end of the settings list.
 
-Khi cài lần đầu hoặc cần cài lại, dùng Node.js 26 và npm 11. Trên Windows, nhấn Ctrl+C trong các cửa sổ đang chạy `dev` hoặc `preview` của ShuttleMotion trước khi chạy `npm ci`. Vite có thể khóa tệp Rolldown và gây lỗi EPERM.
+P11.1 shortens and speeds up drops and slices. During a keyboard rally you can change the shot until contact. The last valid key replaces the pending stroke.
 
-```powershell
-npm ci
-if ($LASTEXITCODE -eq 0) { npm run setup:vision }
-if ($LASTEXITCODE -eq 0) { npm run dev }
-```
+P11 adds calibrated court geometry, deep lifts and clears, high or low drops and a local motion and trajectory editor. Read [docs/P11_VI.md](docs/P11_VI.md) for the controls, data handling and physical assumptions.
 
-Mở địa chỉ localhost do Vite in ra. Có thể chơi bằng bàn phím khi camera tắt. Dùng mũi tên để di chuyển, **F** để đánh hoặc giao cầu và Space để bật nhảy. Có thể dùng 1 để đập, 2 để phông, 3 để bỏ nhỏ, 4 để tạt, 5 để nâng và 6 để giao. Giữ mũi tên ngang lúc đánh để chọn hướng. Điều chỉnh chỉ số trước khi bắt đầu lượt tập mới.
+The coach includes opt-in on-device technique feedback, a local two-up 3D motion viewer, personal animation adjustments, six practice routines, video review and three single-player shot variants. The web build keeps existing online room rules and the five-point racket model. Read [docs/COACH_VI.md](docs/COACH_VI.md) in this archive for usage, assumptions and tests.
 
-## Xem và học chuyển động
+This notice applies to the open edition distributed with this archive.
+Copyright © 2026 ShuttleMotion contributors. The program and adapted model in this edition are free software under GNU AGPL version 3. You may copy, modify and redistribute under that license. There is no warranty. See LICENSE in this archive and AGPL-3.0.txt on the site. Modified on 30 December 2026 for the motion coach, training, movement, local review, personal shot editor and shuttle physics. Third-party materials retain their respective notices.
 
-Mở **Chuyển động từ video** trong bảng chọn nhân vật. Xem chậm hoặc chọn video cục bộ rồi đánh dấu khung hình chạm cầu. Đọc [hướng dẫn làm chuyển động](docs/MOTION_VI.md). Ba nhân vật dùng chung [bộ pháp](docs/evidence/outdoors/footwork.webm) và [động tác đánh](docs/evidence/outdoors/athletes.webm), khớp từ 35 và 22 clip riêng biệt có giấy phép. Chọn **Bộ pháp → Bật đổi chân đập cầu → Xem chậm bộ pháp** để thử. Cú giao cầu mặc định được dựng tay. Dùng **Thiết lập bài tập → Quỹ đạo dự đoán** để bật hoặc tắt đường cầu.
+## Run and reproduce
 
-## Dùng camera
+Use Node 26, npm, Python 3.11 and Windows PowerShell. From the extracted directory run `npm ci`, `npm test` and `npm run dev`. To reproduce this web build run `npm run package:pages`. Serve artifacts/pages-open on localhost or HTTPS. All runtime assets and the exported model are under public. The optional private hosting and Windows targets are outside this edition. Local camera access is opt-in. Video processing stays local. With separate consent, the Pages edition sends aggregate activity and survey responses to the configured Worker.
 
-Bật camera khi sẵn sàng. Kéo bốn góc khung lên vùng sàn nhìn thấy, chọn tay cầm vợt và làm theo các bước đứng giữa, bước ngang, giơ tay và đánh chậm hai phía. Chế độ bước sâu mở sau khi thử hai vị trí gần và xa. Có thể nhún gối để điều khiển cú bật ảo hoặc chọn vùng tập nhỏ. Chỉ chọn lưu khung nếu muốn giữ thiết lập trên thiết bị.
+## Model and modifications
 
-Chế độ chỉ cơ thể dùng tư thế và đường cổ tay. Mục **Mô hình vợt** nhận tệp ONNX và manifest cục bộ. Bản này chưa có mô hình vợt cầu lông đã xác thực và dùng nhân vật 3D cách điệu có khung xương. Video được xử lý tại máy. Tính năng ghi xuất tọa độ theo yêu cầu; có thể xem số mẫu, phát lại JSON hoặc CSV hoặc xóa bản ghi.
+The upstream [Ultralytics 8.3.228 source](https://github.com/ultralytics/ultralytics/tree/v8.3.228) and [YOLO11n Pose](https://huggingface.co/Ultralytics/YOLO11/blob/8b8ac7d1fae7468f85dbf89670dd66f41f485aab/yolo11n-pose.pt) are supplied under AGPL-3.0 by Ultralytics. This project fine-tuned the network for one racket class with five landmarks, edited the data pipeline and exported a 160 × 160 ONNX graph. The trained editable parameters are in training/pose.npz and architecture in training/pose.json. In a Python environment with PyTorch, NumPy, opencv-python and scripts/racket/requirements.txt installed, run `python scripts/racket/source_weights.py` to reload and compare with the deployed network. Use restore() to obtain the trainable PyTorch module. No raw checkpoints or training images are required to run or modify it.
 
-Xem [kết quả kiểm thử](docs/QA.md), [chuẩn bị mô hình vợt](docs/RACKET_MODEL.md), [nguồn tài sản](ASSETS.md) và [hướng dẫn bản tĩnh](docs/RELEASE.md).
+Training scripts in scripts/racket use [RacketVision](https://huggingface.co/datasets/danwan666/RacketVision/tree/94877753da9df6f18bd34e5b56f5efbde7d68edc) by Dong et al., MIT. See public/RacketVision-LICENSE.txt. For independent training, provide the original base model under .racket-work/yolo11n-pose.pt and obtain the dataset under its terms. Run vision_data.py and vision_data.py --audit, pilot.py, pilot.py --limit 20 --epochs 6 --name refine --refine HASH, five.py, duel.py, then export_five.py --duel. HASH is the SHA-256 of your first pilot checkpoint. The release scripts pin hashes of the original intermediate checkpoints. Review your own runs and set their corresponding digests before using the next stage. The exported browser model is supplied as built. No dataset, session records or video clips are included.
 
-## ShuttleMotion Outdoors
+## Credits
 
-Chọn **Rừng núi** để xem xuân, hè, thu, đông hoặc **Vịnh biển** để chơi trên nước. Chọn **Hoàng hôn**, chỉnh mật độ hoa, lá, tuyết hoặc độ gợn mặt biển bằng thanh **Thời tiết** và xoay nhân vật trước khi vào sân. Chế độ biển có nút thử cá nhảy và thuyền. Chọn **Vào sân · Phòng thủ** để bắt đầu nhanh. Nhấn Esc để tạm dừng và mở lại thiết lập.
-
-Đường chấm vàng dự đoán quỹ đạo trong không gian. Vòng vàng là điểm rơi nếu không bị đánh trả. Vòng xanh lam chỉ chỗ đứng đón, vòng nhỏ xanh lá là đích di chuyển. Đến gần vị trí đón và nhấn **F** khi thấy **F · Đánh ngay**. Trợ đánh dự đoán tối đa 660 ms, chọn tạt, nâng hoặc phông, bước bù và đưa vợt tới cầu. Dùng 1–6 để ưu tiên kỹ thuật cụ thể. Muốn đập trên cao, nhấn **Space** rồi **F** khi đang bật. Bật nhảy hủy lệnh đón dưới đất. Game hỗ trợ đón cầu cao trong 240 ms tiếp theo. Cầu quá thấp vẫn có thể trượt. Tắt **Trợ đánh** để tự căn nhịp.
-
-Trong **Thiết lập bài tập**, chọn chất lượng nhẹ để giảm độ phân giải, chỉnh âm lượng thiên nhiên và thi đấu hoặc bật toàn màn hình. Xem ảnh và đoạn chơi thử tại [thư viện ảnh và video](docs/evidence/outdoors/index.html).
+The browser uses Three.js, EZ-Tree, MediaPipe Pose Landmarker Lite and ONNX Runtime Web. See public for notices. npm dependency versions are locked. The site also includes the PeerJS and adapter dependency notices. Player geometry and kits are original. See Motion-Credits.txt for CC BY 4.0 movement attribution and changes. Environments use Alps Field by Andreas Mischok and Secluded Beach by Greg Zaal from Poly Haven under CC0. Views use generated project artwork. Forest audio is a trimmed and normalized excerpt from Park ambiences by Thimras on OpenGameArt, CC0. Shore audio is On a pebble beach by earthcalling on Wikimedia Commons, public domain.

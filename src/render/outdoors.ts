@@ -32,6 +32,7 @@ export class Outdoors{
  private env=new Map<boolean,T.DataTexture>()
  private loaded=new Set<boolean>()
  private season=-1
+ get venue(){return this.season}
  private clock=0
  private water=new T.Mesh(new T.PlaneGeometry(125,125,128,128),new T.ShaderMaterial({
  uniforms:{hull:{value:new T.Vector3()},horizon:{value:null},skyMap:{value:null},time:{value:0},wind:{value:.65},light:{value:1},rings:{value:Array.from({length:16},()=>new T.Vector4(0,0,-10,0))}},

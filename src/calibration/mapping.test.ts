@@ -16,3 +16,15 @@ test('homography maps corners and rejects reversed or crossed corners',()=>{
   expect(homography([defaultQuad[0],defaultQuad[2],defaultQuad[1],defaultQuad[3]])).toBeUndefined()
   expect(homography([defaultQuad[3],defaultQuad[2],defaultQuad[1],defaultQuad[0]])).toBeUndefined()
 })
+
+test('floor target under the feet has subpixel roundtrip error after camera resize',()=>{
+ const f=homography(defaultQuad)!
+ for(const x of [-.7,0,.55])for(const y of [.24,.5,.78]){
+  const p=f.inverse({x,y})
+  for(const mirror of [false,true]){
+   const v=viewport(1280,720,640,480,mirror)
+   const q=f(v.read(v.draw(p)))
+   expect(Math.hypot(q.x-x,q.y-y)*1280).toBeLessThan(.001)
+  }
+ }
+})

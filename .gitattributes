@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.wasm binary
+*.task binary
+*.npz binary
+*.onnx binary
+*.hdr binary
+*.glb binary
+*.jpg binary
+*.mp3 binary
+*.ogg binary
+public/models/racket/racket.json -text
+training/pose.json -text

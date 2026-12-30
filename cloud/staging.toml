@@ -1,0 +1,26 @@
+name = "shuttlemotion-stage"
+main = "index.mjs"
+compatibility_date = "2026-05-01"
+workers_dev = true
+preview_urls = false
+[observability]
+enabled = false
+[vars]
+ORIGIN = "https://shuttlemotion-stage.shuttlemotion.workers.dev"
+[[durable_objects.bindings]]
+name = "LOBBY"
+class_name = "Lobby"
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Lobby"]
+[[d1_databases]]
+binding = "DB"
+database_name = "shuttlemotion-stage"
+database_id = "ea9552e1-bad8-486b-9885-f87e8bbe692c"
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "1002"
+simple = {limit = 60, period = 60}
+
+[assets]
+directory = "../artifacts/staging"

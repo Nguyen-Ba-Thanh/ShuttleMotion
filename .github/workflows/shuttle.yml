@@ -1,0 +1,43 @@
+name: ShuttleMotion
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, 'ci/**']
+  workflow_dispatch:
+    inputs:
+      target:
+        type: choice
+        options: [staging, production]
+        default: staging
+        required: true
+        description: Release target
+permissions:
+  contents: read
+concurrency:
+  group: shuttle-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+env:
+  WRANGLER_SEND_METRICS: 'false'
+  WRANGLER_HIDE_BANNER: 'true'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run test:server
+      - name: Local D1, packaged game, camera denial and WebSocket rally
+        run: node ops/ci.mjs
+      - name: Dependency advisories
+        run: npm audit --omit=dev --audit-level=critical

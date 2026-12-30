@@ -97,9 +97,9 @@ export class Effects {
     sample.connect(filter).connect(gain).connect(pan).connect(c.destination)
     sample.start(now,.3,.21)
   }
-  play(hit:boolean,x=0) {
+  play(hit:boolean,x=0,smash=0) {
     const c=this.context
-    if(!c || c.state!=='running' || !this.volume)return
+    if(!c || c.state!=='running' || !this.volume || !this.sport)return
     const now=c.currentTime
     const voice=c.createOscillator(), level=c.createGain()
     voice.type='triangle'
@@ -116,6 +116,22 @@ export class Effects {
       crack.playbackRate.value=.9+Math.random()*.2
       crack.connect(level)
       crack.start(now,Math.random(),.042)
+    }
+    if(hit&&smash>0){
+      // Brief string-bed resonance and one quiet early reflection, panned with the hit.
+      const body=c.createOscillator(),envelope=c.createGain()
+      body.frequency.setValueAtTime(345,now)
+      body.frequency.exponentialRampToValueAtTime(105,now+.068)
+      envelope.gain.setValueAtTime(.001,now)
+      envelope.gain.linearRampToValueAtTime(.36*this.volume*this.sport*smash,now+.004)
+      envelope.gain.exponentialRampToValueAtTime(.0001,now+.14)
+      body.connect(envelope).connect(pan)
+      body.start(now)
+      body.stop(now+.15)
+      const echo=c.createDelay(.1),distance=c.createGain()
+      echo.delayTime.value=.043
+      distance.gain.value=.16*smash
+      level.connect(echo).connect(distance).connect(pan)
     }
     voice.start(now)
     voice.stop(now+.16)
