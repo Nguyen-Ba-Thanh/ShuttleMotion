@@ -41,7 +41,7 @@ export const template = `
 <section id="duel" class="panel">
  <div class="duelTitle"><div><small>SHUTTLEMOTION</small><h2>Thi đấu đơn</h2></div><svg viewBox="0 0 60 40" width="65" fill="none" stroke="currentColor" stroke-width="1.6"><g transform="skewX(-14) translate(10 2)"><rect x="1" y="1" width="44" height="34"/><path d="M23 0v36M9 1v34m28 0V1M1 18h8m28 0h8"/><path stroke="#ffdc91" d="M4 27Q21 4 41 10"/><circle cx="41" cy="10" r="2" fill="#ffdc91"/></g></svg></div>
  <div class="matchLine"><b>Đối thủ máy</b><span id="botStyle">Đổi hướng linh hoạt</span></div>
- <div class="picks" id="botPick"><button data-bot="0">Dễ</button><button data-bot="1" aria-pressed="true">Vừa</button><button data-bot="2">Khó</button></div>
+ <div class="picks" id="botPick"><button data-bot="0" aria-pressed="false">Dễ</button><button data-bot="1" aria-pressed="true">Vừa</button><button data-bot="2" aria-pressed="false">Khó</button><button data-bot="3" aria-pressed="false">Địa ngục</button></div>
  <div class="matchLine"><b>Chạm điểm</b><span>Ai đạt trước sẽ thắng</span></div>
  <div class="picks" id="limitPick"><button data-limit="5" aria-pressed="true">5</button><button data-limit="10">10</button><button data-limit="15">15</button></div>
  <button class="primary" id="vsBot">Đấu với máy <span>→</span></button>

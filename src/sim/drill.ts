@@ -131,6 +131,7 @@ export class Drill {
     return this.schedule(query,false)!==query
   }
   humanSingles=false
+  footwork?:{speed:number;acceleration:number}
   private schedule(input:Swing,commit=true,keepShot=false){
     const air=this.jumping
     const soft=!air&&input.shot==='drop'&&input.custom?.kind!=='drop'
@@ -435,6 +436,19 @@ export class Drill {
       const fraction=Math.min(step,elapsed,this.airTime+step-elapsed)/this.airTime
       p.x=clamp(p.x+this.drift.x*fraction,-court.halfWidth,court.halfWidth)
       p.z=clamp(p.z+this.drift.z*fraction,1,6.2)
+      return
+    }
+    if(this.footwork){
+      // The contact predictor and the actual player share this bounded run.
+      const {speed,acceleration}=this.footwork
+      const dx=this.target.x-p.x,dz=this.target.z-p.z
+      const distance=Math.max(.001,Math.hypot(dx,dz))
+      const rate=Math.min(14,speed/distance,Math.sqrt(1.55*acceleration/distance))
+      const ax=dx*rate-velocity.x,az=dz*rate-velocity.z
+      const k=Math.min(1,acceleration*step/Math.max(.001,Math.hypot(ax,az)))
+      velocity.x+=ax*k;velocity.z+=az*k
+      p.x=clamp(p.x+velocity.x*step,-court.halfWidth,court.halfWidth)
+      p.z=clamp(p.z+velocity.z*step,1,6.2)
       return
     }
     for(const axis of ['x','z'] as const){

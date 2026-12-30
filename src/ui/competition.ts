@@ -38,7 +38,7 @@ export function menu(room:Room,play:(limit:number,level:number)=>void,allowed:()
    for(const b of el(key+'Pick').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===node))
    if(key==='bot'){
     level=Number(node.dataset.bot)
-    say('botStyle',['Ưu tiên giữa sân','Đổi hướng linh hoạt','Ép biên và bỏ nhỏ'][level])
+    say('botStyle',['Ưu tiên giữa sân','Đổi hướng linh hoạt','Ép biên và bỏ nhỏ','Chặn sớm · Nhảy đập · Ép góc'][level])
    }else limit=Number(node.dataset.limit)
   }
  }

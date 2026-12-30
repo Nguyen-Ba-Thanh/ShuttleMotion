@@ -2,6 +2,7 @@ import type {Technique} from '../coach/technique'
 import type {Variant} from '../coach/profile'
 import {Drill,type Shot} from './drill'
 import {Flight,court,clamp,step,type Vec} from './court'
+import {inferno,intercept,counter} from './inferno'
 import {outgoing} from './shots'
 import {roster,type Levels} from './profiles'
 
@@ -15,6 +16,7 @@ export const bots=[
  {name:'Dễ',reaction:.30,speed:2.9,width:.53,seconds:1.62,error:.45},
  {name:'Vừa',reaction:.24,speed:3.45,width:.8,seconds:1.39,error:.24},
  {name:'Khó',reaction:.12,speed:4.7,width:.97,seconds:1.18,error:.1},
+ {...inferno,width:1,error:0},
 ]
 export type Board={score:number[];server:number;rally:number;best:number;winner:number;limit:number;reason:string;level:number}
 export class Duel implements Board{
@@ -35,12 +37,17 @@ export class Duel implements Board{
  private rush=0
  private botAim=0
  private botDepth=0
+ private plan?:ReturnType<typeof intercept>
+ private lastLane=0
+ private shortServe=false
+ private nextRead=0
  constructor(levels:Levels,public limit=5,public level=1,private seed=42){
   this.sides=[new Drill('practice',levels),new Drill('practice',roster[0].levels)]
   for(const [i,g] of this.sides.entries()){
    g.rival=this.sides[1-i]
    g.humanSingles=i===0||level<0
   }
+  if(level===3)this.sides[1].footwork=inferno
   this.prepare()
  }
  private random(){
@@ -48,6 +55,7 @@ export class Duel implements Board{
   return this.seed/4294967296
  }
  private prepare(){
+  this.plan=undefined;this.shortServe=false
   this.rally=0;this.delay=1.15;this.reason=''
   for(const [index,side] of this.sides.entries()){
    side.stageSingles(serveSide(this.score[this.server]))
@@ -77,8 +85,9 @@ export class Duel implements Board{
   const attack=swing.shot==='smash'
   this.service=serve?serveSide(this.score[index]):undefined
   const aim=serve?-this.service!*(1.05+clamp(swing.lane,-1,1)*.58):swing.lane*2.25
-  const depth=serve?5.45:cpu?this.botDepth:swing.shot==='clear'?6.19:5.7
-  const seconds=serve?1.56:cpu?settings.seconds:swing.shot==='drive'?1.22:1.52
+  const short=serve&&cpu&&this.shortServe
+  const depth=serve?(short?2.38:5.45):cpu?this.botDepth:swing.shot==='clear'?6.19:5.7
+  const seconds=serve?(short?.94:1.56):cpu?settings.seconds:swing.shot==='drive'?1.22:1.52
   const {flight,path}=outgoing(ball,swing,aim,depth,seconds)
   const at=path.points.findIndex((p,i)=>p.z<-.25&&p.y<=1.45&&i>0&&path.points[i-1].y>p.y)
   const point=path.points[at<0?path.points.length-1:at]
@@ -87,7 +96,16 @@ export class Duel implements Board{
   this.rally++;this.best=Math.max(this.best,this.rally)
   hitter.flight=flight;hitter.previousBall=ball;hitter.returns++
   receiver.receive(new Flight(turn(ball),turn(flight.v),flight.gravityScale),cue,swing.shot)
-  if(this.receiver===1&&this.level>=0){
+  if(this.level===3){
+   if(cpu){
+    // Recover toward the likely straight reply, pressing in after a short ball.
+    hitter.target={x:clamp(aim*.19,-.46,.46),z:short||swing.shot==='drop'?2.8:attack?3.05:3.55}
+   }else{
+    this.plan=intercept(receiver,path.points,hitter.player.z<=4.45)
+    this.reaction=inferno.reaction
+    this.nextRead=receiver.time
+   }
+  }else if(this.receiver===1&&this.level>=0){
    const travel=Math.hypot(cue.x-receiver.player.x,cue.z-receiver.player.z)
    // Wrong-footed steps and recovery time compound when the attacker changes corners.
    const pressure=clamp((travel-1.2)/2.4+(attack?.38:0),0,1)
@@ -102,12 +120,38 @@ export class Duel implements Board{
    this.botDepth=this.random()<.14+.12*this.level?2.15+.62*this.random():5.12+this.random()*1.14
   }
  }
+ private press(g:Drill){
+  const plan=this.plan
+  if(!plan||g.phase!=='feed'||!g.awaitingSwing)return
+  this.reaction-=step
+  if(this.reaction>0)return
+  const left=plan.at-g.time
+  if(!g.jumping){
+   g.target={x:plan.x,z:plan.z}
+   if(plan.jump&&left<=g.airTime*.48){
+    plan.jump=false
+    if(left>.18&&this.sides[0].player.z<=4.45&&Math.hypot(g.player.x-plan.x,g.player.z-plan.z)<.65)this.command(1,'jump',0)
+   }
+  }
+  if(left>(g.jumping?.31:.24)||g.time<this.nextRead)return
+  this.nextRead=g.time+.025
+  if(!g.readyToHit(0))return
+  const reply=counter(plan,this.sides[0].player,this.lastLane,this.random())
+  this.lastLane=reply.side
+  this.botDepth=reply.depth
+  const lane=reply.side*(.93+.145*this.random())
+  this.command(1,g.jumping?'smash':reply.shot,lane,0,0,1.09)
+ }
  private think(){
   const g=this.sides[1],b=bots[this.level]
   if(g.phase==='ready'){
-   if(this.server===1&&this.delay<=0)this.command(1,'serve',this.random()-.5)
+   if(this.server===1&&this.delay<=0){
+    if(this.level===3)this.shortServe=this.random()<.58
+    this.command(1,'serve',this.level===3?(this.random()<.5?-.94:.99):this.random()-.5)
+   }
    return
   }
+  if(this.level===3){this.press(g);return}
   const defend=g.phase==='feed'
   this.reaction-=step
   if(defend&&this.reaction>0)return

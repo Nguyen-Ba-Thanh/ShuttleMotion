@@ -67,3 +67,28 @@ test('two independent peers exchange codes, play opposite ends and agree on scor
  }finally{await guest.close()}
 })
 
+
+test('Địa ngục can be selected on a small screen and rematched',async({page})=>{
+ test.setTimeout(100000)
+ await page.setViewportSize({width:375,height:740})
+ await open(page)
+ const pick=page.getByRole('button',{name:'Địa ngục',exact:true})
+ await pick.click()
+ await expect(pick).toHaveAttribute('aria-pressed','true')
+ await expect(page.locator('#botStyle')).toContainText('Nhảy đập')
+ expect(await page.locator('#botPick').evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true)
+ await page.screenshot({path:'artifacts/inferno-mobile.jpg'})
+ await page.setViewportSize({width:1366,height:768})
+ await expect(pick).toBeVisible()
+ await page.screenshot({path:'artifacts/inferno-menu.jpg'})
+ await page.click('#vsBot')
+ await expect(page.locator('#rivalLabel')).toContainText('Máy · Địa ngục')
+ await page.keyboard.press('f')
+ await expect(page.locator('#rallyLabel')).toHaveText('2 chạm',{timeout:9000})
+ await page.screenshot({path:'artifacts/inferno-match.jpg'})
+ await expect(page.locator('#result')).toBeVisible({timeout:45000})
+ await expect(page.locator('#summary')).toContainText('0 – 5')
+ await page.click('#retry')
+ await expect(page.locator('#rivalLabel')).toContainText('Máy · Địa ngục')
+ await expect(page.locator('#awayPoints')).toHaveText('0')
+})

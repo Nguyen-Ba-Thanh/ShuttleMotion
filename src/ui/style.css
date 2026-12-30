@@ -232,6 +232,10 @@ body.inDrill .actions button{padding-inline:12px}
 .matchLine span{font-size:11px;color:#b8d5da}
 .picks button{flex:1;padding:8px;min-height:34px;font-weight:650}
 .picks [aria-pressed=true]{color:#9ff7dd;background:#12554c;border-color:#80edcd}
+#botPick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(88px,1.45fr)}
+#botPick button{padding-inline:3px;white-space:nowrap}
+#botPick [data-bot="3"]{border-color:#ff946b80;color:#ffb08f;background:#46272a}
+#botPick [data-bot="3"][aria-pressed=true]{background:linear-gradient(130deg,#b43221,#7b2430);border-color:#ff9764;color:#fff5dc;box-shadow:0 0 12px #f86b3426}
 #vsBot{width:100%;margin:16px 0 10px;padding:8px 15px;font-size:15px}
 #vsBot span{font-size:21px}
 #online summary{font-weight:600;color:#e8faf8;padding:6px 0;text-align:center}
