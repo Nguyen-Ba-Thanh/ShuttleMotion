@@ -1,4 +1,6 @@
-# ShuttleMotion P11.1 • open edition
+# ShuttleMotion P11.2 • open edition
+
+P11.2 moves the link to the license and matching source from the settings header to the end of the settings list.
 
 P11.1 shortens and speeds up drops and slices. During a keyboard rally you can change the shot until contact. The last valid key replaces the pending stroke.
 
