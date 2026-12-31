@@ -1,8 +1,12 @@
-# ShuttleMotion • open edition
+# Solo Badminton · Open edition
+
+[Play Solo Badminton](https://nguyen-ba-thanh.github.io/Solo-Badminton/) · [Thử camera](https://nguyen-ba-thanh.github.io/Solo-Badminton/#camera-test)
+
+This repository contains the earlier ShuttleMotion open edition. GitHub Pages forwards players to the current hosted Solo Badminton beta on Cloudflare. The notes and license below cover the open edition.
 
 **Copyright © 2026 [Nguyễn Bá Thành](https://github.com/Nguyen-Ba-Thanh) and ShuttleMotion contributors.**
 
-[GNU AGPL v3](LICENSE) · [Thông báo bản quyền / Copyright notice](COPYRIGHT.txt) · [Play ShuttleMotion](https://nguyen-ba-thanh.github.io/ShuttleMotion/)
+[GNU AGPL v3](LICENSE) · [Thông báo bản quyền / Copyright notice](COPYRIGHT.txt)
 
 Continuous delivery and maintenance instructions are in [docs/CICD_VI.md](docs/CICD_VI.md).
 
