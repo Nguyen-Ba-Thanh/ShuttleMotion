@@ -2,7 +2,7 @@
 
 [Play Solo Badminton](https://nguyen-ba-thanh.github.io/Solo-Badminton/) · [Thử camera](https://nguyen-ba-thanh.github.io/Solo-Badminton/#camera-test)
 
-This repository contains the earlier ShuttleMotion open edition. GitHub Pages forwards players to the current hosted Solo Badminton beta on Cloudflare. The notes and license below cover the open edition.
+This repository contains the earlier ShuttleMotion open edition. Play directly on GitHub Pages. Cloudflare provides online rooms, reporting and racket inference. The notes and license below cover the open edition.
 
 **Copyright © 2026 [Nguyễn Bá Thành](https://github.com/Nguyen-Ba-Thanh) and ShuttleMotion contributors.**
 
