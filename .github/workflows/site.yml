@@ -27,6 +27,7 @@ jobs:
             case "$file" in
               index.html) path="" ;;
               credits.html) path=credits ;;
+              @*) path="%40${file#@}" ;;
               *) path="$file" ;;
             esac
             curl -fsS --retry 3 --max-time 50 --create-dirs "$base/$path" -o "$file"
