@@ -1,0 +1,27 @@
+﻿name: ShuttleMotion link
+on:
+  push:
+    branches: [gh-pages]
+    paths: ['site/**', '.github/workflows/site.yml']
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check destination and publish only the link
+        run: |
+          test "$(find site -type f | wc -l)" = 1
+          grep -Fq 'https://shuttlemotion-seven.shuttlemotion.workers.dev/' site/index.html
+          curl -fsS --retry 3 https://shuttlemotion-seven.shuttlemotion.workers.dev/release.json | jq -e '.edition=="RacketSeven"'
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: site
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
